@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Weekly Briefing · Energie · KI · Customer Service</title>
+<meta name="description" content="Persönlicher Wissens-Digest zu Energiewirtschaft, KI und Customer Service">
+<style>
+  :root{
+    --bg:#F7F8FA;
+    --surface:#FFFFFF;
+    --ink:#1E2328;
+    --muted:#5B6470;
+    --line:#E3E6EA;
+
+    --energie:#A8611D;
+    --energie-tint:#FBF1E7;
+    --ki:#43478F;
+    --ki-tint:#EEEFF8;
+    --cs:#1B7A68;
+    --cs-tint:#EAF6F3;
+  }
+
+  *{ box-sizing:border-box; }
+
+  html{ scroll-behavior:smooth; }
+
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size:16px;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  h1, h2, h3{
+    font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+    font-weight:600;
+    line-height:1.25;
+    margin:0;
+    color:var(--ink);
+  }
+
+  a{ color:inherit; }
+
+  .signature-bar{
+    height:6px;
+    display:flex;
+  }
+  .signature-bar span{ flex:1; }
+  .signature-bar .s-energie{ background:var(--energie); }
+  .signature-bar .s-ki{ background:var(--ki); }
+  .signature-bar .s-cs{ background:var(--cs); }
+
+  .wrap{
+    max-width:700px;
+    margin:0 auto;
+    padding:48px 24px 80px;
+  }
+
+  header.masthead{
+    text-align:center;
+    margin-bottom:44px;
+    animation:fadeIn .6s ease-out;
+  }
+
+  .eyebrow{
+    text-transform:uppercase;
+    letter-spacing:.12em;
+    font-size:12px;
+    font-weight:600;
+    color:var(--muted);
+  }
+
+  h1.title{
+    font-size:40px;
+    margin:10px 0 12px;
+  }
+
+  .legend{
+    font-size:15px;
+    color:var(--muted);
+    margin-bottom:14px;
+  }
+  .legend .dot{
+    display:inline-block;
+    width:8px; height:8px;
+    border-radius:50%;
+    margin:0 6px 0 16px;
+    position:relative;
+    top:-1px;
+  }
+  .legend .dot:first-child{ margin-left:0; }
+  .dot.d-energie{ background:var(--energie); }
+  .dot.d-ki{ background:var(--ki); }
+  .dot.d-cs{ background:var(--cs); }
+
+  .meta{
+    font-size:13px;
+    color:var(--muted);
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+    padding:10px 0;
+    display:inline-block;
+  }
+
+  .intro{
+    font-size:17px;
+    color:var(--ink);
+    margin:32px 0 48px;
+  }
+
+  section.rubric{
+    margin-bottom:56px;
+  }
+
+  .rubric-head{
+    display:flex;
+    align-items:baseline;
+    gap:10px;
+    margin-bottom:20px;
+    padding-bottom:10px;
+    border-bottom:2px solid currentColor;
+  }
+  .rubric-head h2{
+    font-size:22px;
+  }
+  .rubric-head .icon{ font-size:20px; }
+
+  .rubric-energie{ color:var(--energie); }
+  .rubric-ki{ color:var(--ki); }
+  .rubric-cs{ color:var(--cs); }
+
+  .rubric-note{
+    font-size:14px;
+    color:var(--muted);
+    font-style:italic;
+    margin:-8px 0 20px;
+  }
+
+  article.story{
+    margin-bottom:28px;
+  }
+
+  article.story h3{
+    font-size:19px;
+    margin-bottom:14px;
+    color:var(--ink);
+  }
+
+  article.story p{
+    margin:0 0 12px;
+  }
+
+  article.story p strong{
+    color:var(--ink);
+  }
+
+  .source-line{
+    font-size:13px;
+    color:var(--muted);
+    margin-top:14px;
+  }
+  .source-line a{
+    color:var(--ink);
+    text-decoration:none;
+    border-bottom:1px solid var(--line);
+  }
+  .source-line a:hover{
+    border-bottom-color:currentColor;
+  }
+
+  /* Thema der Woche */
+  .thema-woche{
+    background:var(--surface);
+    border-radius:6px;
+    padding:32px 32px 28px;
+    margin-bottom:56px;
+    box-shadow:0 1px 3px rgba(30,35,40,.06);
+    border-left:5px solid transparent;
+    border-image:linear-gradient(180deg, var(--energie), var(--ki), var(--cs)) 1 / 1 / 0 stretch;
+    animation:fadeIn .8s ease-out;
+  }
+  .thema-woche .eyebrow{ color:var(--ink); font-size:12.5px; }
+  .thema-woche h2{ font-size:24px; margin:8px 0 18px; }
+
+  /* Begriff-Box */
+  .begriff{
+    border-left:4px solid var(--muted);
+    border-radius:4px;
+    padding:14px 18px;
+    margin:18px 0 22px;
+    font-size:14.5px;
+  }
+  .begriff strong{ display:block; margin-bottom:4px; font-size:13.5px; }
+  .rubric-energie ~ .begriff, .begriff.b-energie{ background:var(--energie-tint); border-color:var(--energie); }
+  .begriff.b-ki{ background:var(--ki-tint); border-color:var(--ki); }
+  .begriff.b-cs{ background:var(--cs-tint); border-color:var(--cs); }
+
+  /* Kurz notiert */
+  .kurz-notiert{
+    margin-top:28px;
+    padding-top:20px;
+    border-top:1px dashed var(--line);
+  }
+  .kurz-notiert .kn-label{
+    font-size:12px;
+    font-weight:700;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--muted);
+    margin-bottom:14px;
+  }
+  .kn-item{
+    margin-bottom:16px;
+    font-size:15px;
+  }
+  .kn-item strong{ color:var(--ink); }
+  .kn-item .source-line{ margin-top:4px; }
+
+  /* LinkedIn */
+  .linkedin{
+    background:var(--surface);
+    border-radius:6px;
+    padding:28px 32px;
+    margin-bottom:48px;
+    border:1px solid var(--line);
+  }
+  .linkedin h2{ font-size:20px; margin-bottom:14px; }
+  .linkedin blockquote{
+    margin:16px 0;
+    padding-left:18px;
+    border-left:3px solid var(--muted);
+    font-style:italic;
+    color:var(--ink);
+  }
+  .linkedin .prompt-q{
+    margin-top:16px;
+    font-size:15px;
+    color:var(--muted);
+  }
+
+  footer{
+    border-top:1px solid var(--line);
+    padding-top:24px;
+    font-size:12.5px;
+    color:var(--muted);
+    line-height:1.8;
+  }
+  footer .next-issue{
+    color:var(--ink);
+    font-weight:600;
+    margin-bottom:8px;
+  }
+
+  @keyframes fadeIn{
+    from{ opacity:0; transform:translateY(6px); }
+    to{ opacity:1; transform:translateY(0); }
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{ animation:none !important; transition:none !important; }
+  }
+
+  @media (max-width:520px){
+    h1.title{ font-size:32px; }
+    .wrap{ padding:32px 18px 64px; }
+    .legend .dot{ margin:0 4px 0 10px; }
+    .thema-woche, .linkedin{ padding:24px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="signature-bar">
+  <span class="s-energie"></span><span class="s-ki"></span><span class="s-cs"></span>
+</div>
+
+<div class="wrap">
+
+  <header class="masthead">
+    <div class="eyebrow">📬 Persönlicher Wissens-Digest</div>
+    <h1 class="title">Weekly Briefing</h1>
+    <div class="legend">
+      <span class="dot d-energie"></span>Energie
+      <span class="dot d-ki"></span>KI
+      <span class="dot d-cs"></span>Customer Service
+    </div>
+    <div class="meta">KW 29 · Montag, 13. Juli 2026 · ca. 8 Min. Lesezeit</div>
+  </header>
+
+  <p class="intro">
+    Guten Morgen. Die vergangene Woche war die energiepolitisch dichteste des Jahres: Zwei zentrale Gesetze wurden im Eiltempo durch Bundestag und Bundesrat gebracht, dazu kam ein wegweisendes EuGH-Urteil. Bei KI dominiert ein Ereignis, das zeigt, wie politisch die Verfügbarkeit von Spitzenmodellen inzwischen ist. Und im Kundenservice liefert eine neue Studie erstmals belastbare Kennzahlen zu produktiv eingesetzter, agentischer KI – nicht nur Konzepte.
+  </p>
+
+  <!-- THEMA DER WOCHE -->
+  <div class="thema-woche">
+    <div class="eyebrow">🔥 Thema der Woche</div>
+    <h2>Doppel-Verabschiedung: Kraftwerksgesetz und neues Heizungsgesetz passieren in einer Woche Bundestag und Bundesrat</h2>
+
+    <p><strong>Kernaussage:</strong> Am 9. und 10. Juli 2026 haben Bundestag und Bundesrat gleich zwei zentrale Energiegesetze verabschiedet – das Kraftwerksgesetz (StromVKG) und das Gebäudemodernisierungsgesetz (GModG, das neue Heizungsgesetz). Beide zusammen verändern das Geschäftsumfeld praktisch aller EVU-Kunden gleichzeitig: auf der Erzeugungsseite und im Wärmemarkt.</p>
+
+    <p><strong>Was passiert ist:</strong> Der Bundestag verabschiedete am Donnerstag, 9. Juli, das Strom-Versorgungssicherheits- und Kapazitätengesetz (StromVKG). Es schafft einen Ausschreibungsmechanismus für „gesicherte Leistung" – Kraftwerke werden künftig auch dafür bezahlt, dass sie bei Dunkelflauten bereitstehen. Ab September und Dezember 2026 werden die ersten 9 Gigawatt ausgeschrieben, vorwiegend wasserstofffähige Gaskraftwerke. Der zuvor umstrittene „Südbonus" wurde im parlamentarischen Verfahren entschärft. Gleichzeitig wurde der Gebotshöchstwert von 173.000 auf 244.000 Euro pro Megawatt angehoben. Der Bundesrat bestätigte das Gesetz bereits am Freitag, 10. Juli.</p>
+
+    <p>Am selben Freitag beschloss der Bundestag auch das Gebäudemodernisierungsgesetz (GModG), den Nachfolger des Heizungsgesetzes. Die 65-Prozent-Pflicht für erneuerbare Energien beim Heizungseinbau entfällt vollständig; neue Gas- und Ölheizungen bleiben dauerhaft erlaubt, müssen ab 2029 aber einen steigenden Anteil klimaneutraler Brennstoffe beimischen (Bio-Treppe: 10 % ab 2029, 30 % ab 2035, 60 % ab 2040). Die neuen KfW-Förderbedingungen gelten ab dem 21. Juli 2026.</p>
+
+    <p><strong>Warum das wichtig ist:</strong> Beide Gesetze markieren das Ende einer langen Rechtsunsicherheit – erzeugen aber sofort neuen Beratungsbedarf. Handwerksbetriebe berichten bereits von deutlich mehr Kundenanfragen, weil die neue Förderung erklärungsbedürftiger ist als die alte. Auf der Erzeugungsseite entsteht mit dem Kapazitätsmarkt ein komplett neues Marktsegment.</p>
+
+    <p><strong>Was das für die Praxis bedeutet:</strong> Zwei Aufhänger für Kundengespräche: Erstens werden Eigentümerinnen und Eigentümer in den kommenden Wochen verunsichert bei Stadtwerken anrufen – wer jetzt Informationsmaterial und geschulte Erstberatung bereithält, differenziert sich. Zweitens brauchen Stadtwerke, die sich an den Kapazitätsausschreibungen im September beteiligen wollen, ab sofort eine klare Kommunikationsstrategie gegenüber Kommunalpolitik und Öffentlichkeit.</p>
+
+    <div class="source-line">
+      Quellen: Bundesregierung.de (10.07.2026) · ZDFheute (09.07.2026) · Montel News (09.07.2026) · DATEV magazin (10.07.2026)<br>
+      <a href="https://www.bundesregierung.de/breg-de/aktuelles/neues-gebaeudemodernisierungsgesetz-2430284" target="_blank" rel="noopener">→ Zur GModG-Pressemitteilung</a> ·
+      <a href="https://www.zdfheute.de/politik/deutschland/bundestag-gaskraftwerke-bau-strom-100.html" target="_blank" rel="noopener">→ ZDF zum Kraftwerksgesetz</a>
+    </div>
+  </div>
+
+  <!-- ENERGIE -->
+  <section class="rubric">
+    <div class="rubric-head rubric-energie">
+      <span class="icon">⚡</span>
+      <h2>Energiewirtschaft</h2>
+    </div>
+    <p class="rubric-note">Die wichtigste Meldung der Woche – die Doppel-Verabschiedung von StromVKG und GModG – findest du oben im Thema der Woche.</p>
+
+    <article class="story">
+      <h3>EuGH kippt Beihilfe-Einstufung: Rechtssicherheit für die KWKG-Förderung</h3>
+      <p><strong>Kernaussage:</strong> Der Europäische Gerichtshof hat am 9. Juli entschieden, dass die deutsche Förderung von Kraft-Wärme-Kopplung (KWKG) keine staatliche Beihilfe im Sinne des EU-Rechts darstellt. Das schafft Rechtssicherheit für rund 56 Gigawatt Kraftwerksleistung mit Wärmeauskopplung – zwei Drittel der steuerbaren deutschen Stromerzeugung.</p>
+      <p><strong>Was passiert ist:</strong> Die EU-Kommission hatte die KWKG-Förderung 2021 als Beihilfe eingestuft. Der EuGH bestätigte nun ein früheres Urteil des EU-Gerichts: Weil Netzbetreiber die Förderzahlungen aus eigenen Mitteln leisten, liegt keine Beihilfe vor. Der BDEW bezeichnete das Urteil als „wichtiges Signal", forderte aber zugleich eine zügige Novelle – das KWKG selbst läuft Ende 2026 aus.</p>
+      <p><strong>Relevanz für Beratungsgespräche:</strong> Stadtwerke mit Blockheizkraftwerken oder Wärmenetzen gewinnen rechtlich Luft, stehen aber weiter unter Zeitdruck: Ohne Anschlussregelung bis Jahresende drohen Förderlücken bei laufenden Wärmenetz-Investitionen.</p>
+
+      <div class="begriff b-energie">
+        <strong>💡 Begriff: EU-Beihilferecht</strong>
+        Damit ein staatliches Förderprogramm als „Beihilfe" gilt, muss es unmittelbar oder mittelbar aus staatlichen Mitteln finanziert werden. Ist das nicht der Fall – wie beim KWKG, wo private Netzbetreiber zahlen –, unterliegt die Förderung nicht der aufwendigen beihilferechtlichen Genehmigungspflicht durch die EU-Kommission.
+      </div>
+
+      <div class="kurz-notiert">
+        <div class="kn-label">📌 Kurz notiert</div>
+        <div class="kn-item">
+          <strong>Wärmenetzgesetz: Eckpunkte stehen, Details fehlen noch.</strong> Das Bundeswirtschaftsministerium hat am 6. Juli Eckpunkte vorgelegt: eine verpflichtende Preistransparenzplattform für Fernwärmeversorger, stärkere Preisaufsicht durch das Bundeskartellamt und eine Schlichtungsstelle für Fernwärmekunden. Der konkrete Gesetzentwurf wird laut BDEW nicht vor Ende 2026 erwartet.
+          <div class="source-line"><a href="https://www.c-ober.de/blog/waermenetzgesetz-2026-eckpunkte-fernwaerme/" target="_blank" rel="noopener">→ c-ober.de, Wärmenetzgesetz 2026</a></div>
+        </div>
+        <div class="kn-item">
+          <strong>Sommerpause ab 11. Juli:</strong> Der Bundestag tagt regulär erst wieder Mitte September. EEG-Reform und Netzpaket sind endgültig auf den Herbst verschoben.
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- KI -->
+  <section class="rubric">
+    <div class="rubric-head rubric-ki">
+      <span class="icon">🤖</span>
+      <h2>KI</h2>
+    </div>
+
+    <article class="story">
+      <h3>Claude Fable 5 und Mythos 5: Wie ein US-Exportkontrollverfahren zeigte, dass Modellverfügbarkeit auch eine politische Kategorie ist</h3>
+      <p><strong>Kernaussage:</strong> Anthropic musste seine neuesten Modelle Claude Fable 5 und Mythos 5 Mitte Juni für drei Wochen weltweit vollständig abschalten, nachdem das US-Handelsministerium überraschend Exportkontrollen verhängt hatte. Ende Juni wurden die Kontrollen wieder aufgehoben, seit dem 1. Juli sind beide Modelle zurück – mit einer überarbeiteten Sicherheitsvorkehrung.</p>
+      <p><strong>Was passiert ist:</strong> Anthropic veröffentlichte Fable 5 und Mythos 5 am 9. Juni 2026. Drei Tage später verhängte das US-Handelsministerium Exportkontrollen und untersagte den Zugriff durch ausländische Staatsangehörige weltweit – auch für Anthropics eigene nicht-amerikanische Mitarbeitende. Weil sich Nationalität technisch nicht in Echtzeit prüfen lässt, schaltete Anthropic beide Modelle für alle Nutzer weltweit ab. Auslöser war laut Anthropic ein Bericht von Amazon-Sicherheitsforschenden über eine Methode, Fable 5 zur Identifikation von Software-Schwachstellen zu bewegen. Anthropic betont, dass auch deutlich schwächere Modelle dieselben Schwachstellen hätten aufzeigen können.</p>
+      <p>Am 30. Juni hob das Ministerium die Kontrollen wieder auf. Fable 5 ist seit dem 1. Juli weltweit wieder verfügbar; Mythos 5 zunächst nur für geprüfte US-Organisationen.</p>
+      <p><strong>Warum das wichtig ist:</strong> Das Verfahren war ungewöhnlich, weil Exportkontrollen dieser Art sonst vor allem aus dem Waffen- und Dual-Use-Bereich bekannt sind – nicht aus einem Software-Produkt. Für drei Wochen war eines der wichtigsten KI-Modelle der Welt für alle nicht-amerikanischen Nutzer offline, während Wettbewerber das Zeitfenster nutzten.</p>
+      <p><strong>Was das für die Praxis bedeutet:</strong> Die Verfügbarkeit eines bestimmten Modells ist nie garantiert – unabhängig vom Anbieter. Wer KI im Kundenservice oder in der Energieberatung strategisch einsetzt, sollte modell-agnostisch aufgestellt sein.</p>
+
+      <div class="source-line">
+        Quellen: Anthropic.com · CNBC (30.06.2026) · Al Jazeera (01.07.2026) · Forbes (01.07.2026)<br>
+        <a href="https://www.anthropic.com/news/redeploying-fable-5" target="_blank" rel="noopener">→ Anthropics offizielle Stellungnahme</a> ·
+        <a href="https://www.aljazeera.com/economy/2026/7/1/us-lifts-restrictions-on-powerful-ai-models-fable-mythos-anthropic-says" target="_blank" rel="noopener">→ Al Jazeera zur Aufhebung</a>
+      </div>
+
+      <div class="kurz-notiert">
+        <div class="kn-label">📌 Kurz notiert</div>
+        <div class="kn-item">
+          <strong>Five Eyes warnen vor KI-gestützter Cyberkriminalität:</strong> Die Cybersicherheitsbehörden von Australien, Neuseeland, Großbritannien, Kanada und den USA warnen, dass Frontier-Modelle Angriffe schneller und präziser machen.
+          <div class="source-line"><a href="https://www.heise.de/news/KI-Update-kompakt-Five-Eyes-Warnung-GPT-5-5-Cyber-Vibecoding-Filmbranche-11342366.html" target="_blank" rel="noopener">→ heise online, KI-Update kompakt</a></div>
+        </div>
+        <div class="kn-item">
+          <strong>Microsoft erhöht M365-Preise mit KI-Begründung:</strong> Zum 1. Juli sind die Listenpreise für alle kommerziellen Microsoft-365-Abos um 9 bis 25 Prozent gestiegen, begründet mit neuen KI-Funktionen wie Copilot Chat in Word, Excel und Outlook.
+        </div>
+        <div class="kn-item">
+          <strong>ByteDance zeigt neues Videomodell Seedance 2.5:</strong> Erstmals durchgängige Clips von bis zu 30 Sekunden ohne Schnitt – bisher lag die Marktgrenze bei rund 15 Sekunden.
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- CUSTOMER SERVICE -->
+  <section class="rubric">
+    <div class="rubric-head rubric-cs">
+      <span class="icon">🎧</span>
+      <h2>Customer Service</h2>
+    </div>
+
+    <article class="story">
+      <h3>Agentische KI verlässt die Pilotphase: NiCE-Report liefert erstmals reale Kennzahlen aus dem Live-Betrieb</h3>
+      <p><strong>Kernaussage:</strong> Ein neuer Report von NiCE mit dem Titel „The Agentic AI CX Frontline" analysiert Unternehmen, die KI-Agents bereits im laufenden operativen Betrieb einsetzen. Die Ergebnisse zeigen zweistellige Kostensenkungen pro Kundenkontakt und Containment-Raten von über 80 Prozent bei einfachen Anfragen.</p>
+      <p><strong>Was der Bericht zeigt:</strong> Analysiert wurden global agierende Unternehmen, die agentische KI bereits in großem Maßstab betreiben. Die Kundenzufriedenheit verbesserte sich in den untersuchten Fällen um bis zu 20 Prozent. Menschliche Mitarbeitende übernehmen zunehmend Überwachung, Bewertung und Koordination, während KI-Agents Routineanfragen eigenständig abwickeln.</p>
+      <p><strong>Warum das wichtig ist:</strong> Anders als viele frühere Ankündigungen basiert dieser Report auf Live-Projekten statt auf Roadmaps. Parallel dazu sieht Twilio 2026 als Wendepunkt für Regulierung und Transparenz: Laut einer Twilio-Studie konnten 90 Prozent der Befragten KI-generierte Sprachclips nicht korrekt von menschlichen unterscheiden – ein Treiber für verbindliche Kennzeichnungspflichten.</p>
+      <p><strong>Was das bedeutet:</strong> Für Kundengespräche verschiebt sich die Diskussion von „Ob KI im Kundenservice sinnvoll ist" zu „Mit welchen KPIs rechtfertigt sich die Investition, und welche Governance-Struktur braucht es dafür."</p>
+
+      <div class="source-line">
+        Quellen: CallCenterProfi, NiCE-Report „The Agentic AI CX Frontline" · CallCenterProfi, Twilio-Prognosen 2026<br>
+        <a href="https://www.callcenterprofi.de/branchennews/detailseite/agentische-ki-im-kundenservice-nice-studie-zeigt-reale-kpis-20268672/" target="_blank" rel="noopener">→ NiCE-Studie via CallCenterProfi</a> ·
+        <a href="https://www.callcenterprofi.de/branchennews/detailseite/ki-im-contact-center-2026-als-wendepunkt-fuer-vertrauen-offenlegung-und-modularen-einsatz-20268619/" target="_blank" rel="noopener">→ Twilio-Prognosen via CallCenterProfi</a>
+      </div>
+
+      <div class="kurz-notiert">
+        <div class="kn-label">📌 Kurz notiert</div>
+        <div class="kn-item">
+          <strong>EU AI Act: Nur noch drei Wochen bis zum Kennzeichnungs-Stichtag.</strong> Ab dem 2. August 2026 gilt die Transparenzpflicht nach Artikel 50 für KI-generierte Inhalte im Kundenkontakt. Unternehmen mit Chatbots oder Voicebots sollten bis dahin Kennzeichnungskonzepte final umgesetzt haben.
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- LINKEDIN -->
+  <div class="linkedin">
+    <h2>💡 LinkedIn-Thema dieser Woche</h2>
+    <p><strong>Empfehlung:</strong> Die Fable/Mythos-Exportkontrolle als Aufhänger für einen Beitrag zur strategischen Abhängigkeit von einzelnen KI-Anbietern.</p>
+    <p>Drei Wochen lang war eines der leistungsfähigsten KI-Modelle der Welt für alle Nutzer außerhalb der USA offline – nicht wegen eines technischen Defekts, sondern wegen einer politischen Entscheidung. Wer KI-Strategien für Kunden entwickelt, sollte nie auf ein einzelnes Modell setzen, sondern Workflows so gestalten, dass sich Anbieter im Ernstfall austauschen lassen.</p>
+    <blockquote>„Was drei Wochen Ausfall bei Claude für jede KI-Strategie bedeuten – und warum Modell-Unabhängigkeit kein Nice-to-have mehr ist."</blockquote>
+    <p class="prompt-q">Soll ich einen ausformulierten Entwurf erstellen?</p>
+  </div>
+
+  <footer>
+    <div class="next-issue">Nächste Ausgabe: 20. Juli 2026</div>
+    Quellen dieser Ausgabe: Bundesregierung.de · ZDFheute · Montel News · DATEV magazin · BDEW · Solarserver · c-ober.de · Anthropic.com · CNBC · Al Jazeera · Forbes · heise online (KI-Update) · CallCenterProfi (NiCE, Twilio)<br><br>
+    Automatisch erstellt für Julia · Zuletzt aktualisiert: Montag, 13. Juli 2026, 07:00 Uhr
+  </footer>
+
+</div>
+</body>
+</html>
