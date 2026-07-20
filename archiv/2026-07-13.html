@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Weekly Briefing · Energie · KI · Customer Service</title>
+<meta name="description" content="Persönlicher Wissens-Digest zu Energiewirtschaft, KI und Customer Service">
+<style>
+  :root{
+    --bg:#F7F8FA;
+    --surface:#FFFFFF;
+    --ink:#1E2328;
+    --muted:#5B6470;
+    --line:#E3E6EA;
+
+    --energie:#A8611D;
+    --energie-tint:#FBF1E7;
+    --ki:#43478F;
+    --ki-tint:#EEEFF8;
+    --cs:#1B7A68;
+    --cs-tint:#EAF6F3;
+  }
+
+  *{ box-sizing:border-box; }
+
+  html{ scroll-behavior:smooth; }
+
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size:16px;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  h1, h2, h3{
+    font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+    font-weight:600;
+    line-height:1.25;
+    margin:0;
+    color:var(--ink);
+  }
+
+  a{ color:inherit; }
+
+  .signature-bar{
+    height:6px;
+    display:flex;
+  }
+  .signature-bar span{ flex:1; }
+  .signature-bar .s-energie{ background:var(--energie); }
+  .signature-bar .s-ki{ background:var(--ki); }
+  .signature-bar .s-cs{ background:var(--cs); }
+
+  .wrap{
+    max-width:700px;
+    margin:0 auto;
+    padding:48px 24px 80px;
+  }
+
+  header.masthead{
+    text-align:center;
+    margin-bottom:44px;
+    animation:fadeIn .6s ease-out;
+  }
+
+  .eyebrow{
+    text-transform:uppercase;
+    letter-spacing:.12em;
+    font-size:12px;
+    font-weight:600;
+    color:var(--muted);
+  }
+
+  h1.title{
+    font-size:40px;
+    margin:10px 0 12px;
+  }
+
+  .legend{
+    font-size:15px;
+    color:var(--muted);
+    margin-bottom:14px;
+  }
+  .legend .dot{
+    display:inline-block;
+    width:8px; height:8px;
+    border-radius:50%;
+    margin:0 6px 0 16px;
+    position:relative;
+    top:-1px;
+  }
+  .legend .dot:first-child{ margin-left:0; }
+  .dot.d-energie{ background:var(--energie); }
+  .dot.d-ki{ background:var(--ki); }
+  .dot.d-cs{ background:var(--cs); }
+
+  .meta{
+    font-size:13px;
+    color:var(--muted);
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+    padding:10px 0;
+    display:inline-block;
+  }
+
+  .intro{
+    font-size:17px;
+    color:var(--ink);
+    margin:32px 0 48px;
+  }
+
+  section.rubric{
+    margin-bottom:56px;
+  }
+
+  .rubric-head{
+    display:flex;
+    align-items:baseline;
+    gap:10px;
+    margin-bottom:20px;
+    padding-bottom:10px;
+    border-bottom:2px solid currentColor;
+  }
+  .rubric-head h2{
+    font-size:22px;
+  }
+  .rubric-head .icon{ font-size:20px; }
+
+  .rubric-energie{ color:var(--energie); }
+  .rubric-ki{ color:var(--ki); }
+  .rubric-cs{ color:var(--cs); }
+
+  .rubric-note{
+    font-size:14px;
+    color:var(--muted);
+    font-style:italic;
+    margin:-8px 0 20px;
+  }
+
+  article.story{
+    margin-bottom:28px;
+  }
+
+  article.story h3{
+    font-size:19px;
+    margin-bottom:14px;
+    color:var(--ink);
+  }
+
+  article.story p{
+    margin:0 0 12px;
+  }
+
+  article.story p strong{
+    color:var(--ink);
+  }
+
+  .source-line{
+    font-size:13px;
+    color:var(--muted);
+    margin-top:14px;
+  }
+  .source-line a{
+    color:var(--ink);
+    text-decoration:none;
+    border-bottom:1px solid var(--line);
+  }
+  .source-line a:hover{
+    border-bottom-color:currentColor;
+  }
+
+  /* Thema der Woche */
+  .thema-woche{
+    background:var(--surface);
+    border-radius:6px;
+    padding:32px 32px 28px;
+    margin-bottom:56px;
+    box-shadow:0 1px 3px rgba(30,35,40,.06);
+    border-left:5px solid transparent;
+    border-image:linear-gradient(180deg, var(--energie), var(--ki), var(--cs)) 1 / 1 / 0 stretch;
+    animation:fadeIn .8s ease-out;
+  }
+  .thema-woche .eyebrow{ color:var(--ink); font-size:12.5px; }
+  .thema-woche h2{ font-size:24px; margin:8px 0 18px; }
+
+  /* Begriff-Box */
+  .begriff{
+    border-left:4px solid var(--muted);
+    border-radius:4px;
+    padding:14px 18px;
+    margin:18px 0 22px;
+    font-size:14.5px;
+  }
+  .begriff strong{ display:block; margin-bottom:4px; font-size:13.5px; }
+  .rubric-energie ~ .begriff, .begriff.b-energie{ background:var(--energie-tint); border-color:var(--energie); }
+  .begriff.b-ki{ background:var(--ki-tint); border-color:var(--ki); }
+  .begriff.b-cs{ background:var(--cs-tint); border-color:var(--cs); }
+
+  /* Kurz notiert */
+  .kurz-notiert{
+    margin-top:28px;
+    padding-top:20px;
+    border-top:1px dashed var(--line);
+  }
+  .kurz-notiert .kn-label{
+    font-size:12px;
+    font-weight:700;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--muted);
+    margin-bottom:14px;
+  }
+  .kn-item{
+    margin-bottom:16px;
+    font-size:15px;
+  }
+  .kn-item strong{ color:var(--ink); }
+  .kn-item .source-line{ margin-top:4px; }
+
+  /* LinkedIn */
+  .linkedin{
+    background:var(--surface);
+    border-radius:6px;
+    padding:28px 32px;
+    margin-bottom:48px;
+    border:1px solid var(--line);
+  }
+  .linkedin h2{ font-size:20px; margin-bottom:14px; }
+  .linkedin blockquote{
+    margin:16px 0;
+    padding-left:18px;
+    border-left:3px solid var(--muted);
+    font-style:italic;
+    color:var(--ink);
+  }
+  .linkedin .prompt-q{
+    margin-top:16px;
+    font-size:15px;
+    color:var(--muted);
+  }
+
+  footer{
+    border-top:1px solid var(--line);
+    padding-top:24px;
+    font-size:12.5px;
+    color:var(--muted);
+    line-height:1.8;
+  }
+  footer .next-issue{
+    color:var(--ink);
+    font-weight:600;
+    margin-bottom:8px;
+  }
+
+  @keyframes fadeIn{
+    from{ opacity:0; transform:translateY(6px); }
+    to{ opacity:1; transform:translateY(0); }
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{ animation:none !important; transition:none !important; }
+  }
+
+  @media (max-width:520px){
+    h1.title{ font-size:32px; }
+    .wrap{ padding:32px 18px 64px; }
+    .legend .dot{ margin:0 4px 0 10px; }
+    .thema-woche, .linkedin{ padding:24px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="signature-bar">
+  <span class="s-energie"></span><span class="s-ki"></span><span class="s-cs"></span>
+</div>
+
+<div class="wrap">
+
+  <header class="masthead">
+    <div class="eyebrow">📬 Persönlicher Wissens-Digest</div>
+    <h1 class="title">Weekly Briefing</h1>
+    <div class="legend">
+      <span class="dot d-energie"></span>Energie
+      <span class="dot d-ki"></span>KI
+      <span class="dot d-cs"></span>Customer Service
+    </div>
+    <div class="meta">KW 29 · Montag, 13. Juli 2026 · ca. 8 Min. Lesezeit</div>
+  </header>
+
+  <p class="intro">
+    Guten Morgen. Diese Woche verschmelzen KI und Kundenservice sichtbar: OpenAIs neuer Sprachmodus GPT-Live bringt automatisierten Telefon-Support einen echten Schritt voran und ist unser Thema der Woche. In der Energiewirtschaft vollzieht die Bundesnetzagentur einen Kurswechsel bei der Umsetzung von Energy Sharing, während parallel die erste Kürzungsstufe der vermiedenen Netzentgelte seit dem 1. Juli greift. Und im Kundenservice sorgt eine Klage gegen Meta für Aufsehen, weil erstmals ein KI-gestützter Leistungs-Score im Zentrum einer Diskriminierungsklage bei Massenentlassungen steht.
+  </p>
+
+  <!-- THEMA DER WOCHE -->
+  <div class="thema-woche">
+    <div class="eyebrow">🔥 Thema der Woche</div>
+    <h2>GPT-Live: OpenAIs Voice-KI hört und spricht gleichzeitig – und rückt automatisierten Telefon-Support näher</h2>
+
+    <p><strong>Kernaussage:</strong> OpenAI hat am 8./9. Juli 2026 mit GPT-Live eine neue Generation von Sprachmodellen eingeführt, die den bisherigen Advanced Voice Mode in ChatGPT ablöst. Die Modelle hören und sprechen gleichzeitig – ein technischer Fortschritt mit direkter Relevanz für den telefonischen Kundenservice.</p>
+
+    <p><strong>Was passiert ist:</strong> OpenAI rollt zwei Varianten aus: GPT-Live-1 als Standardmodell für die zahlenden Tarife Go, Plus und Pro sowie GPT-Live-1 mini für die kostenlose Version. Anders als frühere Sprachmodi wartet GPT-Live nicht mehr, bis die Nutzerin oder der Nutzer ausgeredet hat: Das Modell verarbeitet Ton ununterbrochen und entscheidet mehrfach pro Sekunde neu, ob es spricht, zuhört, kurz bestätigt oder unterbricht. Schwierigere Anfragen delegiert es unbemerkt an leistungsfähigere Text-Reasoning-Modelle im Hintergrund.</p>
+
+    <p><strong>Warum das wichtig ist:</strong> Die größte praktische Schwäche bisheriger Voice-Bots war das unnatürliche, oft „hölzerne" Timing bei Gesprächspausen und Unterbrechungen – genau das adressiert die gleichzeitige Sprach- und Hörverarbeitung. Damit sinkt die technische Hürde, Standardanfragen wie Öffnungszeiten, Terminverschiebungen oder einfache Statusabfragen automatisiert am Telefon abzuwickeln, spürbar gegenüber klassischen IVR-Systemen.</p>
+
+    <p><strong>Was das für die Praxis bedeutet:</strong> Für Kundengespräche mit EVU, die telefonischen Support ausbauen oder modernisieren wollen, liefert GPT-Live einen konkreten technischen Referenzpunkt. Zur Einordnung: OpenAI ist ein Anbieter unter mehreren – Cognigy, Parloa und ElevenLabs entwickeln vergleichbare Voice-KI speziell für den europäischen Kundenservice-Markt. Und der produktive Einsatz in regulierten deutschen Contact-Centern bleibt an Datenschutzanforderungen und die ab 2. August greifende Kennzeichnungspflicht des EU AI Act gebunden (→ siehe Rubrik Customer Service).</p>
+
+    <div class="source-line">
+      Quellen: MacRumors (08.07.2026) · technology.org (09.07.2026) · ctsd.de (Juli 2026)<br>
+      <a href="https://www.macrumors.com/2026/07/08/openai-gpt-live-voice/" target="_blank" rel="noopener">→ MacRumors zu GPT-Live</a> ·
+      <a href="https://www.technology.org/2026/07/09/openai-gpt-live-full-duplex-voice-models/" target="_blank" rel="noopener">→ technology.org zum Full-Duplex-Modell</a>
+    </div>
+  </div>
+
+  <!-- ENERGIE -->
+  <section class="rubric">
+    <div class="rubric-head rubric-energie">
+      <span class="icon">⚡</span>
+      <h2>Energiewirtschaft</h2>
+    </div>
+
+    <article class="story">
+      <h3>Energy Sharing: Bundesnetzagentur vollzieht Kurswechsel zum Lieferantenmodell</h3>
+      <p><strong>Kernaussage:</strong> Die Bundesnetzagentur hat die Umsetzung von Energy Sharing am 7. Juli 2026 neu ausgerichtet: Die Abwicklung soll nicht mehr über die Netzbetreiber laufen, sondern über das etablierte Lieferanten- und Bilanzkreismodell. Für Stadtwerke verschiebt sich die Verantwortung damit von der Netz- auf die Vertriebsseite.</p>
+      <p><strong>Was passiert ist:</strong> Mit Mitteilung Nr. 73 erklärte die Behörde, dass eine zuvor geplante Anwendungshilfe zur netzbetreiberbasierten Marktkommunikation nicht mehr veröffentlicht wird. Stattdessen setzt sie auf das sogenannte Dienstleistungsmodell: Betreiber von Erneuerbaren-Anlagen beauftragen einen Direktvermarkter, der die Sharing-Lieferung bilanziell erfasst, Überschussstrom vermarktet und die Reststromlieferung übernimmt, wenn die Anlage den Bedarf nicht deckt. Die Vertragsstruktur reduziert sich dadurch von vier auf drei Verträge.</p>
+      <p><strong>Warum das wichtig ist:</strong> Kurzfristig entlastet der Kurswechsel Netzbetreiber – größere IT-Umstellungen entfallen. Mittelfristig entsteht aber ein neues Spannungsfeld: Lieferanten sind nicht verpflichtet, Energy-Sharing-Produkte anzubieten, und Fachleute halten es für möglich, dass das Modell die im Energiewirtschaftsgesetz vorgesehene freie Wahl des Reststromlieferanten nicht ausreichend sicherstellt – ein möglicher Ansatzpunkt für rechtliche Auseinandersetzungen.</p>
+      <p><strong>Relevanz für Beratungsgespräche:</strong> Viele Stadtwerke betrachten Energy Sharing bislang als Nischenprodukt ohne nennenswerte Kundennachfrage. Mit dem Kurswechsel liegt die strategische Entscheidung nun eindeutig bei ihnen als Lieferant – ein guter Anlass, das Thema aktiv anzusprechen, statt auf Kundennachfrage zu warten.</p>
+
+      <div class="begriff b-energie">
+        <strong>💡 Begriff: Bilanzkreis</strong>
+        Ein Bilanzkreis ist ein virtuelles Konto, über das Lieferanten und Bilanzkreisverantwortliche Stromein- und -ausspeisungen gegenüber dem Netzbetreiber saldieren. Wer Energy Sharing über das Lieferantenmodell abwickeln will, muss entweder einen eigenen Bilanzkreis führen oder einen Dienstleister damit beauftragen.
+      </div>
+
+      <div class="source-line">
+        <a href="https://itemsnet.de/itemsblogging/update-zum-energy-sharing-kurswechsel-mit-signalwirkung-die-bundesnetzagentur-setzt-auf-das-lieferantenmodell/" target="_blank" rel="noopener">→ items-Blog: Update zum Energy Sharing</a>
+      </div>
+
+      <div class="kurz-notiert">
+        <div class="kn-label">📌 Kurz notiert</div>
+        <div class="kn-item">
+          <strong>Vermiedene Netzentgelte: erste Kürzungsstufe seit 1. Juli in Kraft.</strong> Nach der finalen BNetzA-Festlegung vom Februar 2026 sinken die Zahlungen an dezentrale Bestandsanlagen seit dem 1. Juli 2026 um 50 Prozent, mit weiteren Schritten 2027 und 2028 bis zum vollständigen Wegfall 2029. Die Behörde rechnet mit einer Entlastung der Netznutzer von rund 1,5 Milliarden Euro über drei Jahre; VKU und BDEW kritisieren die im Vergleich zum ursprünglichen Vorschlag beschleunigte Abschmelzung als Bruch des Vertrauensschutzes für Betreiber von KWK-Anlagen.
+          <div class="source-line"><a href="https://www.zfk.de/politik/regulierung/bundesnetzagentur-streicht-vermiedene-netzentgelte-endgueltig" target="_blank" rel="noopener">→ ZfK, Bundesnetzagentur streicht vermiedene Netzentgelte</a></div>
+        </div>
+        <div class="kn-item">
+          <strong>Europas Solarrekord treibt negative Strompreise weiter.</strong> Im zweiten Quartal 2026 erzeugte Europa mit 129 Terawattstunden rund 20 Prozent mehr Solarstrom als je zuvor in einem Q2. Spanien verzeichnete im ersten Halbjahr bereits 596 Stunden mit negativen Preisen, Portugal 462 und Frankreich 370; mehrere Strombörsen senkten ihre technische Preisuntergrenze deshalb von -500 auf -600 Euro pro Megawattstunde.
+          <div class="source-line"><a href="https://www.pv-magazine.com/2026/07/15/europes-record-solar-output-drives-surge-in-negative-electricity-prices/" target="_blank" rel="noopener">→ pv magazine, Europe's record solar output</a></div>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- KI -->
+  <section class="rubric">
+    <div class="rubric-head rubric-ki">
+      <span class="icon">🤖</span>
+      <h2>KI</h2>
+    </div>
+    <p class="rubric-note">Das Thema der Woche – OpenAIs neuer Sprachmodus GPT-Live – findest du oben. Hier die weiteren KI-Entwicklungen der Woche.</p>
+
+    <article class="story">
+      <h3>GPT-5.6: OpenAI bringt sein neues Modell-Trio Sol, Terra und Luna in die Breite</h3>
+      <p><strong>Kernaussage:</strong> Nach einer rund zweiwöchigen, auf staatlich geprüfte Organisationen begrenzten Vorschau hat OpenAI am 9. Juli 2026 seine neue Modellfamilie GPT-5.6 öffentlich freigegeben – aufgeteilt in drei nach Leistungsklasse gestaffelte Varianten.</p>
+      <p><strong>Was passiert ist:</strong> GPT-5.6 startete am 26. Juni 2026 zunächst eingeschränkt für rund 20 vom US-Handelsministerium geprüfte Organisationen. Nachdem die zuständige Prüfstelle des Ministeriums die breite Freigabe nach zusätzlichen Tests erteilt hatte, veröffentlichte OpenAI am 9. Juli die drei Varianten öffentlich: Sol als leistungsstärkstes Modell, Terra als ausgewogene, deutlich günstigere Variante bei vergleichbarer Leistung zum Vorgänger GPT-5.5, und Luna als preisgünstigste Option. Die Preise liegen gestaffelt zwischen 1 und 5 US-Dollar pro Million Input-Token. Parallel führte OpenAI mit ChatGPT Work ein neues Werkzeug ein, das Kontext aus verbundenen Apps zusammenführt, um Dokumente, Tabellen und Präsentationen zu erstellen.</p>
+      <p><strong>Warum das wichtig ist:</strong> Der Fall reiht sich in eine Entwicklung ein, die zwei Wochen zuvor bereits Anthropic betraf, als Claude Fable 5 und Mythos 5 wegen US-Exportkontrollen zeitweise weltweit abgeschaltet werden mussten: Die behördliche Prüfung von Spitzenmodellen vor der Marktfreigabe wird zu einem wiederkehrenden Muster, nicht zu einem Einzelfall.</p>
+      <p><strong>Was das konkret bedeutet:</strong> Die gestaffelte Preisstruktur nach Aufgabenkomplexität – statt eines einzelnen Modellpreises – ist relevant für Kundengespräche zu KI-Budgets: Es lohnt sich, mit Kunden über Kosten pro Aufgabentyp zu sprechen statt über einzelne Modellnamen.</p>
+
+      <div class="source-line">
+        Quellen: OpenAI · Axios (09.07.2026) · CNBC (08.07.2026)<br>
+        <a href="https://openai.com/index/previewing-gpt-5-6-sol/" target="_blank" rel="noopener">→ OpenAI zu GPT-5.6 Sol</a> ·
+        <a href="https://www.axios.com/2026/07/09/ai-openai-gpt-release" target="_blank" rel="noopener">→ Axios zum Release</a>
+      </div>
+
+      <div class="kurz-notiert">
+        <div class="kn-label">📌 Kurz notiert</div>
+        <div class="kn-item">
+          <strong>Deutsches Konsortium veröffentlicht offenes KI-Modell Soofi S.</strong> Ein vom KI Bundesverband koordiniertes, über das EU-Förderprogramm IPCEI-CIS unterstütztes Konsortium hat mit Soofi S ein offenes 30-Milliarden-Parameter-Modell vorgestellt, das auf der Telekom-Cloud in München trainiert wurde und laut Konsortium unter vollständig offenen Modellen die besten Werte in Deutsch und Englisch erreicht. Für Kundengespräche zu digitaler Souveränität ein konkretes europäisches Referenzbeispiel.
+          <div class="source-line"><a href="https://the-decoder.de/deutsches-konsortium-veroeffentlicht-offenes-ki-modell-soofi-s-fuer-deutsch-und-englisch/" target="_blank" rel="noopener">→ THE DECODER, Soofi S</a></div>
+        </div>
+        <div class="kn-item">
+          <strong>Anthropic gründet mit Blackstone und Hellman & Friedman eigenes KI-Beratungsunternehmen.</strong> Die neue, mit 1,5 Milliarden US-Dollar bewertete Firma „Ode with Anthropic" soll Unternehmen bei der praktischen KI-Umsetzung unterstützen. Zum Eigeninteresse: Anthropic ist Mitgründer und liefert die Modelle – die These, Implementierung statt Modelle sei das nächste große Geschäft, kommt entsprechend nicht von unabhängiger Seite.
+          <div class="source-line"><a href="https://techcrunch.com/2026/07/15/anthropic-blackstone-bet-the-next-trillion-dollar-ai-business-is-implementation-not-models/" target="_blank" rel="noopener">→ TechCrunch, Ode with Anthropic</a></div>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- CUSTOMER SERVICE -->
+  <section class="rubric">
+    <div class="rubric-head rubric-cs">
+      <span class="icon">🎧</span>
+      <h2>Customer Service</h2>
+    </div>
+    <p class="rubric-note">Cross-Bezug: GPT-Live (siehe Thema der Woche) ist auch für die Automatisierung im telefonischen Kundenservice relevant.</p>
+
+    <article class="story">
+      <h3>Meta-Klage: KI-gestützter Leistungs-Score im Zentrum einer Diskriminierungsklage bei Massenentlassungen</h3>
+      <p><strong>Kernaussage:</strong> 26 aktuelle und ehemalige Meta-Beschäftigte haben am 13. Juli 2026 vor einem US-Bundesgericht Klage eingereicht. Sie werfen dem Konzern vor, bei der Auswahl für die für den 22. Juli geplanten Entlassungen einen KI-gestützten Produktivitäts-Score genutzt zu haben, der Beschäftigte in geschützten Abwesenheitszeiten benachteiligt habe.</p>
+      <p><strong>Was passiert ist:</strong> Der Score soll laut Klageschrift unter anderem aus Tastenanschlägen, Bildschirminhalten, E-Mail- und Browser-Aktivität sowie dem Verbrauch von KI-Token berechnet worden sein. Alle 26 anonymen Kläger aus sechs US-Bundesstaaten und Washington D.C. hatten geschützte Auszeiten genommen, viele davon Eltern- oder Krankheitszeit, wodurch ihre gemessene Aktivität automatisch sank. Ihr Eilantrag beim Bundesgericht in Oakland zielt darauf, den für den 22. Juli angesetzten Stellenabbau von rund zehn Prozent der Belegschaft zu stoppen. Meta bestreitet die Vorwürfe: Personalentscheidungen träfen Menschen, nicht die KI.</p>
+      <p><strong>Warum das wichtig ist:</strong> Es ist einer der ersten prominenten Fälle, in dem nicht die KI-gestützte Vorauswahl, sondern eine kontinuierliche algorithmische Leistungsmessung selbst zum Streitgegenstand einer Diskriminierungsklage wird. Das macht den Fall zu einem möglichen Referenzpunkt für ähnliche Auseinandersetzungen – auch in Deutschland, wo die Mitbestimmung bei KI-gestützten Personalentscheidungen ohnehin ein sensibles Thema ist.</p>
+      <p><strong>Was das bedeutet:</strong> Für Beratungsgespräche zur Mensch-KI-Kollaboration im Kundenservice zeigt der Fall exemplarisch, warum Transparenz und Nachvollziehbarkeit von KI-gestützten Leistungskennzahlen – auch bei Agenten-Scorings im Contact Center – frühzeitig mitgedacht werden sollten, statt erst im Streitfall geklärt zu werden.</p>
+
+      <div class="source-line">
+        Quellen: Fortune (15.07.2026) · Daily Sabah (15.07.2026) · drweb.de<br>
+        <a href="https://fortune.com/2026/07/15/meta-workers-sue-over-ai-layoff-math/" target="_blank" rel="noopener">→ Fortune zur Meta-Klage</a> ·
+        <a href="https://www.dailysabah.com/business/tech/26-meta-employees-sue-tech-giant-accuse-it-of-ai-made-layoff-picks" target="_blank" rel="noopener">→ Daily Sabah zur Klage</a>
+      </div>
+
+      <div class="kurz-notiert">
+        <div class="kn-label">📌 Kurz notiert</div>
+        <div class="kn-item">
+          <strong>EU AI Act: Nur noch gut zwei Wochen bis zum Kennzeichnungs-Stichtag.</strong> Ab 2. August 2026 gilt die Transparenzpflicht nach Artikel 50 verbindlich für KI-generierte Inhalte im Kundenkontakt – etwa Chatbots, Voicebots und Deepfakes. Bei Nichteinhaltung drohen Bußgelder bis 15 Millionen Euro oder 3 Prozent des weltweiten Jahresumsatzes.
+          <div class="source-line"><a href="https://www.kileague.de/blog/artikel-50-eu-ai-act-kennzeichnungspflicht-it-dienstleister" target="_blank" rel="noopener">→ KI LEAGUE, Artikel 50 EU AI Act</a></div>
+        </div>
+        <div class="kn-item">
+          <strong>Nearshoring-Beispiel: Armatis übernimmt Kundenservice für Crédit-Agricole-Sparplattform.</strong> Der BPO-Dienstleister betreut das Onboarding und die kanalübergreifende Kundenbetreuung für das neue digitale Sparangebot von Crédit Agricole in Deutschland über sein polnisches Team – inklusive KI-gestützter Auswertung der Customer Experience. Ein Beispiel dafür, wie Finanzdienstleister Kundenservice zunehmend aus dem Nearshore-Ausland mit KI-Unterstützung abwickeln lassen.
+          <div class="source-line"><a href="https://www.callcenterprofi.de/branchennews/detailseite/armatis-uebernimmt-kundenservice-fuer-credit-agricole-savings-20268851/" target="_blank" rel="noopener">→ CallCenterProfi, Armatis für Crédit Agricole Savings</a></div>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- LINKEDIN -->
+  <div class="linkedin">
+    <h2>💡 LinkedIn-Thema dieser Woche</h2>
+    <p><strong>Empfehlung:</strong> Die Meta-Klage als Aufhänger für einen Beitrag zur Transparenz von KI-gestützten Leistungskennzahlen in der Mensch-KI-Zusammenarbeit.</p>
+    <p>Wenn ein Algorithmus mitentscheidet, wer seinen Job behält, reicht „die KI hat nur unterstützt" als Erklärung nicht mehr. Die Meta-Klage zeigt, wie schnell aus einem internen Produktivitäts-Score ein handfestes rechtliches und Vertrauensproblem werden kann – auch im Kundenservice, wo ähnliche Scorings für Agentinnen und Agenten längst diskutiert werden.</p>
+    <blockquote>„Wer KI-Kennzahlen zur Leistungsmessung einsetzt, sollte sie erklären können, bevor ein Gericht das für einen tut."</blockquote>
+    <p class="prompt-q">Soll ich einen ausformulierten Entwurf erstellen?</p>
+  </div>
+
+  <footer>
+    <div class="next-issue">Nächste Ausgabe: 20. Juli 2026</div>
+    Quellen dieser Ausgabe: items GmbH (Energy Sharing) · Bundesnetzagentur · ZfK · pv magazine · OpenAI · Axios · CNBC · MacRumors · technology.org · THE DECODER · TechCrunch · Fortune · Daily Sabah · CallCenterProfi · KI LEAGUE<br><br>
+    Automatisch erstellt für Julia · Zuletzt aktualisiert: Freitag, 17. Juli 2026, 17:30 Uhr
+  </footer>
+
+</div>
+</body>
+</html>
