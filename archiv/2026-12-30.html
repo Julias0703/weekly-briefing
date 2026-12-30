@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Weekly Briefing · Energie · KI · Customer Service</title>
+<meta name="description" content="Persönlicher Wissens-Digest zu Energiewirtschaft, KI und Customer Service">
+<style>
+  :root{
+    --bg:#F7F8FA;
+    --surface:#FFFFFF;
+    --ink:#1E2328;
+    --muted:#5B6470;
+    --line:#E3E6EA;
+
+    --energie:#A8611D;
+    --energie-tint:#FBF1E7;
+    --ki:#43478F;
+    --ki-tint:#EEEFF8;
+    --cs:#1B7A68;
+    --cs-tint:#EAF6F3;
+  }
+
+  *{ box-sizing:border-box; }
+
+  html{ scroll-behavior:smooth; }
+
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size:16px;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  h1, h2, h3{
+    font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+    font-weight:600;
+    line-height:1.25;
+    margin:0;
+    color:var(--ink);
+  }
+
+  a{ color:inherit; }
+
+  .signature-bar{
+    height:6px;
+    display:flex;
+  }
+  .signature-bar span{ flex:1; }
+  .signature-bar .s-energie{ background:var(--energie); }
+  .signature-bar .s-ki{ background:var(--ki); }
+  .signature-bar .s-cs{ background:var(--cs); }
+
+  .wrap{
+    max-width:700px;
+    margin:0 auto;
+    padding:48px 24px 80px;
+  }
+
+  header.masthead{
+    text-align:center;
+    margin-bottom:44px;
+    animation:fadeIn .6s ease-out;
+  }
+
+  .eyebrow{
+    text-transform:uppercase;
+    letter-spacing:.12em;
+    font-size:12px;
+    font-weight:600;
+    color:var(--muted);
+  }
+
+  h1.title{
+    font-size:40px;
+    margin:10px 0 12px;
+  }
+
+  .legend{
+    font-size:15px;
+    color:var(--muted);
+    margin-bottom:14px;
+  }
+  .legend .dot{
+    display:inline-block;
+    width:8px; height:8px;
+    border-radius:50%;
+    margin:0 6px 0 16px;
+    position:relative;
+    top:-1px;
+  }
+  .legend .dot:first-child{ margin-left:0; }
+  .dot.d-energie{ background:var(--energie); }
+  .dot.d-ki{ background:var(--ki); }
+  .dot.d-cs{ background:var(--cs); }
+
+  .meta{
+    font-size:13px;
+    color:var(--muted);
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+    padding:10px 0;
+    display:inline-block;
+  }
+
+  .intro{
+    font-size:17px;
+    color:var(--ink);
+    margin:32px 0 48px;
+  }
+
+  section.rubric{
+    margin-bottom:56px;
+  }
+
+  .rubric-head{
+    display:flex;
+    align-items:baseline;
+    gap:10px;
+    margin-bottom:20px;
+    padding-bottom:10px;
+    border-bottom:2px solid currentColor;
+  }
+  .rubric-head h2{
+    font-size:22px;
+  }
+  .rubric-head .icon{ font-size:20px; }
+
+  .rubric-energie{ color:var(--energie); }
+  .rubric-ki{ color:var(--ki); }
+  .rubric-cs{ color:var(--cs); }
+
+  .rubric-note{
+    font-size:14px;
+    color:var(--muted);
+    font-style:italic;
+    margin:-8px 0 20px;
+  }
+
+  article.story{
+    margin-bottom:28px;
+  }
+
+  article.story h3{
+    font-size:19px;
+    margin-bottom:14px;
+    color:var(--ink);
+  }
+
+  article.story p{
+    margin:0 0 12px;
+  }
+
+  article.story p strong{
+    color:var(--ink);
+  }
+
+  .source-line{
+    font-size:13px;
+    color:var(--muted);
+    margin-top:14px;
+  }
+  .source-line a{
+    color:var(--ink);
+    text-decoration:none;
+    border-bottom:1px solid var(--line);
+  }
+  .source-line a:hover{
+    border-bottom-color:currentColor;
+  }
+
+  /* Thema der Woche */
+  .thema-woche{
+    background:var(--surface);
+    border-radius:6px;
+    padding:32px 32px 28px;
+    margin-bottom:56px;
+    box-shadow:0 1px 3px rgba(30,35,40,.06);
+    border-left:5px solid transparent;
+    border-image:linear-gradient(180deg, var(--energie), var(--ki), var(--cs)) 1 / 1 / 0 stretch;
+    animation:fadeIn .8s ease-out;
+  }
+  .thema-woche .eyebrow{ color:var(--ink); font-size:12.5px; }
+  .thema-woche h2{ font-size:24px; margin:8px 0 18px; }
+
+  /* Begriff-Box */
+  .begriff{
+    border-left:4px solid var(--muted);
+    border-radius:4px;
+    padding:14px 18px;
+    margin:18px 0 22px;
+    font-size:14.5px;
+  }
+  .begriff strong{ display:block; margin-bottom:4px; font-size:13.5px; }
+  .rubric-energie ~ .begriff, .begriff.b-energie{ background:var(--energie-tint); border-color:var(--energie); }
+  .begriff.b-ki{ background:var(--ki-tint); border-color:var(--ki); }
+  .begriff.b-cs{ background:var(--cs-tint); border-color:var(--cs); }
+
+  /* Kurz notiert */
+  .kurz-notiert{
+    margin-top:28px;
+    padding-top:20px;
+    border-top:1px dashed var(--line);
+  }
+  .kurz-notiert .kn-label{
+    font-size:12px;
+    font-weight:700;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--muted);
+    margin-bottom:14px;
+  }
+  .kn-item{
+    margin-bottom:16px;
+    font-size:15px;
+  }
+  .kn-item strong{ color:var(--ink); }
+  .kn-item .source-line{ margin-top:4px; }
+
+  /* LinkedIn */
+  .linkedin{
+    background:var(--surface);
+    border-radius:6px;
+    padding:28px 32px;
+    margin-bottom:48px;
+    border:1px solid var(--line);
+  }
+  .linkedin h2{ font-size:20px; margin-bottom:14px; }
+  .linkedin blockquote{
+    margin:16px 0;
+    padding-left:18px;
+    border-left:3px solid var(--muted);
+    font-style:italic;
+    color:var(--ink);
+  }
+  .linkedin .prompt-q{
+    margin-top:16px;
+    font-size:15px;
+    color:var(--muted);
+  }
+
+  footer{
+    border-top:1px solid var(--line);
+    padding-top:24px;
+    font-size:12.5px;
+    color:var(--muted);
+    line-height:1.8;
+  }
+  footer .next-issue{
+    color:var(--ink);
+    font-weight:600;
+    margin-bottom:8px;
+  }
+
+  @keyframes fadeIn{
+    from{ opacity:0; transform:translateY(6px); }
+    to{ opacity:1; transform:translateY(0); }
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{ animation:none !important; transition:none !important; }
+  }
+
+  @media (max-width:520px){
+    h1.title{ font-size:32px; }
+    .wrap{ padding:32px 18px 64px; }
+    .legend .dot{ margin:0 4px 0 10px; }
+    .thema-woche, .linkedin{ padding:24px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="signature-bar">
+  <span class="s-energie"></span><span class="s-ki"></span><span class="s-cs"></span>
+</div>
+
+<div class="wrap">
+
+  <header class="masthead">
+    <div class="eyebrow">📬 Persönlicher Wissens-Digest</div>
+    <h1 class="title">Weekly Briefing</h1>
+    <div class="legend">
+      <span class="dot d-energie"></span>Energie
+      <span class="dot d-ki"></span>KI
+      <span class="dot d-cs"></span>Customer Service
+    </div>
+    <div class="meta">KW 53 · Mittwoch, 30. Dezember 2026 · ca. 10 Min. Lesezeit</div>
+  </header>
+
+  <p class="intro">
+    Guten Morgen, Julia. Diese Ausgabe aktualisiert den Stand vom Montag; Netzentgelte ab 2029, die neuen Claude-Modelle und die Ausbildungszahlen im Dialogmarketing werden nicht wiederholt. Neu im Fokus: Persönliche KI-Agenten rufen in Servicecentern an. In der Energiewirtschaft läuft morgen die Kündigungsfrist zu Preiserhöhungen zum 1. Januar ab, und die EU-Genehmigung für die neue Solarförderung habe ich weiterhin nicht gefunden. In der KI-Welt geht es um Vertrauen: versteckte Datenerhebung, gestohlener Modellcode und Vorwürfe zu Sicherheitsprüfungen. Für Ihre Januar-Gespräche heißt das: Identitätsprüfung, Auskunftsstand und Werkzeugauswahl gehören auf den Tisch.
+  </p>
+
+  <!-- THEMA DER WOCHE -->
+  <div class="thema-woche">
+    <div class="eyebrow">🔥 Thema der Woche</div>
+    <h2>Wenn die KI des Kunden anruft: Servicecenter müssen Anrufer neu einordnen</h2>
+
+    <p><strong>Kernaussage:</strong> Persönliche KI-Agenten, also Programme, die im Auftrag einer Person selbst handeln, führen erste Serviceanliegen für Verbraucher per Chat und Telefon. Ihr Anteil ist nach einer Schätzung noch sehr klein, die bestehenden Abläufe für Erkennung und Identitätsprüfung sind darauf aber nicht ausgelegt.</p>
+
+    <p><strong>Was passiert ist:</strong> Laut TechSpot und Entrepreneur (29.12., beide gestützt auf einen Bloomberg-Bericht vom 28.12.) hat der Anbieter Cresta 5,7 Millionen Sprach- und Textkontakte aus vier Wochen untersucht und schätzt den Anteil von KI-Agenten auf unter 1 Prozent. Cresta verkauft Erkennungssoftware, hat also ein Eigeninteresse. Die meisten Agenten geben sich laut TechSpot nicht als Software zu erkennen, manche bestreiten es auf Nachfrage. Auffällig würden sie etwa, wenn sie einen per E-Mail versandten Einmalcode nicht abrufen können oder bei der Frage nach dem Kartenherausgeber raten. Genannt werden Produkte von OpenAI, Meta und SpaceX, teils ab 20 US-Dollar im Monat. Ein Dienstleister berichtet, dass angebliche Arztpraxen bei Versicherern nach Leistungen fragten und dabei falsche Kennnummern angaben.</p>
+
+    <p>Eine weitere Zahl stammt vom Sicherheitsanbieter Pindrop (laut BBC, hier nach einer Zusammenfassung von AI Weekly): seit Juli mehr als 2,6 Millionen KI-Anrufe bei den von Pindrop überwachten US-Unternehmen, bei einem großen Gesundheitsdienstleister 3 Prozent der Verbraucheranrufe. Die US-Bank Wells Fargo wertet demnach in ihren Bedingungen Aktionen, die ein KI-Agent des Kunden auslöst, als vom Kunden autorisiert; HSBC warnt davor, Zugangsdaten an Bots zu geben. Den BBC-Originaltext habe ich nicht gelesen.</p>
+
+    <p><strong>Warum das wichtig ist:</strong> Ein Servicecenter kann bisher davon ausgehen, dass am Telefon ein Mensch spricht. Fällt diese Annahme weg, stellen sich Fragen zu Vollmacht, Datenschutz, Betrug und Haftung. Dazu kommt Volumen: Ein Agent wartet ohne Aufwand für den Kunden in der Schleife. Gartner erwartet, wie am Montag berichtet, dass bis 2028 ein Viertel der Kunden persönliche KI für Serviceanliegen nutzt. Die Messwerte stammen aus den USA; Zahlen für Deutschland oder die Energiewirtschaft habe ich nicht gefunden.</p>
+
+    <p><strong>Was das für die Praxis bedeutet:</strong> Für EVU lohnt jetzt eine einfache Bestandsaufnahme, ohne Alarm: Welche Vorgänge (Zählerstand, Abschlag, Bankverbindung, Tarifwechsel, Kündigung) dürfen nach welcher Identifizierung ausgelöst werden? Reichen Kundennummer, Name und Geburtsdatum noch, wenn ein Agent diese Daten vom Kunden erhalten hat? Wie dokumentiert das Team Verdachtsfälle, und was darf es dann ablehnen? Mein Vorschlag: eine kurze Regel je Vorgang (erlaubt, nur mit Bestätigung im eigenen Kanal, nicht erlaubt) und eine Gesprächsanleitung für Mitarbeitende. Ob sich Anrufer-Agenten in der EU als KI zu erkennen geben müssen, habe ich für diese Ausgabe nicht geprüft; das gehört in die Rechtsabteilung.</p>
+
+    <div class="source-line">
+      Quellen: TechSpot (29.12.2026) · Entrepreneur (29.12.2026) · AI Weekly zum BBC-Bericht (20.12.2026)<br>
+      <a href="https://www.techspot.com/news/115147-ai-agents-calling-contact-centers-behalf-customers-support.html" target="_blank" rel="noopener">→ TechSpot zu KI-Anrufern</a> ·
+      <a href="https://www.entrepreneur.com/business-news/people-are-using-ai-agents-to-deal-with-customer-service-companies-are-scrambling-to-keep-up" target="_blank" rel="noopener">→ Entrepreneur</a> ·
+      <a href="https://aiweekly.co/alerts/pindrop-26m-ai-bot-calls-hit-us-call-centres-since-july" target="_blank" rel="noopener">→ AI Weekly zu den Pindrop-Zahlen</a>
+    </div>
+  </div>
+
+  <!-- ENERGIE -->
+  <section class="rubric">
+    <div class="rubric-head rubric-energie">
+      <span class="icon">⚡</span>
+      <h2>Energiewirtschaft</h2>
+    </div>
+    <p class="rubric-note">Zu den Netzentgelten ab 2029 siehe Ausgabe vom Montag; hier, was rund um den Jahreswechsel zählt.</p>
+
+    <article class="story">
+      <h3>Morgen Fristende: Kündigung, neue Preise und gesenkte Stromsteuer treffen zusammen</h3>
+      <p><strong>Kernaussage:</strong> Wer wegen einer Preiserhöhung zum 1. Januar kündigen will, muss dafür sorgen, dass die Kündigung bis 31. Dezember beim Versorger eingeht. Gleichzeitig sinkt die Stromsteuer, was viele Preisschreiben noch nicht abbilden dürften.</p>
+      <p><strong>Was passiert ist:</strong> Laut netz-trends (27.12.) besteht bei einer Preiserhöhung ein Sonderkündigungsrecht ohne Frist (§ 41 Absatz 5 Energiewirtschaftsgesetz), wirksam zum Zeitpunkt der Erhöhung. In der Grundversorgung mit Strom kann zudem jederzeit mit zwei Wochen Frist gekündigt werden. Beispiele für die Grundversorgung: EnBW erhöht Strom um 3,3 und Gas um 8,4 Prozent, EWE um rund 16,7 und 17,2 Prozent (ob die Steuersenkung darin schon berücksichtigt ist, geht aus der Quelle nicht hervor). Die Stromsteuer sinkt von 2,05 auf 0,1 ct/kWh netto. <strong>Korrektur zum Montag:</strong> Dort stand, die Verkündung sei noch offen. Laut Einbecker Morgenpost (23.12.) wurde die Senkung am 21. Dezember im Bundesgesetzblatt verkündet. Die dortigen Stadtwerke geben sie automatisch weiter; im November verschickte Preisschreiben enthalten noch den alten Satz. Laut Bericht ist die Senkung bislang auf 2027 befristet.</p>
+      <p><strong>Warum das wichtig ist:</strong> Kundinnen und Kunden sehen im Schreiben vom November einen Preis, auf der Website möglicherweise einen anderen. Das erzeugt Rückfragen (meine Annahme). Laut VKU (25.11., zum damaligen Vorhaben) sollen Lieferanten nicht einzeln über die Senkung informieren müssen und Festpreisverträge, die den alten Satz ausdrücklich einschließen, ausgenommen bleiben. Ob das unverändert Gesetz wurde, habe ich nicht geprüft.</p>
+      <p><strong>Relevanz für Beratungsgespräche:</strong> Prüfpunkte für heute und die erste Januarwoche: Ist der Eingang von Kündigungen am 31. Dezember über alle Kanäle mit Zeitstempel gesichert? Gibt es eine abgestimmte Antwort auf „Warum steht in meinem Brief ein anderer Preis?“, getrennt nach Tarifart? Kennt der Bot den Unterschied zwischen Preis, Abschlag und Jahresabrechnung?</p>
+      <div class="source-line">
+        Quellen: netz-trends (27.12.2026) · netz-trends zu EnBW und EWE · Einbecker Morgenpost (23.12.2026) · VKU (25.11.2026)<br>
+        <a href="https://www.netz-trends.de/sonderkuendigungsrecht-strom-gas-preiserhoehung-januar-2027/" target="_blank" rel="noopener">→ Sonderkündigungsrecht</a> ·
+        <a href="https://www.netz-trends.de/strom-und-gas-2027-teurer-enbw-und-ewe-erho-hen-ku-ndigungsfrist-bis-31-dezember/" target="_blank" rel="noopener">→ EnBW und EWE</a> ·
+        <a href="https://www.einbecker-morgenpost.de/einbeck/nachricht/stromsteuersenkung-bei-abrechnung-2027-beruecksichtigt.html" target="_blank" rel="noopener">→ Stromsteuer verkündet</a> ·
+        <a href="https://www.vku.de/presse/pressemitteilungen/vku-begruesst-niedrigere-stromsteuer-fuer-alle-als-wichtiges-signal-fuer-elektrifizierung" target="_blank" rel="noopener">→ VKU zur Umsetzung</a>
+      </div>
+
+      <div class="begriff b-energie">
+        <strong>💡 Begriff: Grundversorgung und Sondervertrag</strong>
+        Die Grundversorgung ist der Standardtarif des örtlich zuständigen Versorgers, in den Haushalte automatisch fallen, wenn sie keinen anderen Vertrag wählen. Ein Sondervertrag ist ein eigens abgeschlossener Tarif, oft mit Laufzeit oder Preisgarantie. Für Fristen und Informationspflichten gelten unterschiedliche Regeln; deshalb sollte jede Serviceauskunft zuerst die Tarifart klären.
+      </div>
+
+      <div class="kurz-notiert">
+        <div class="kn-label">📌 Kurz notiert</div>
+        <div class="kn-item">
+          <strong>Solarförderung: Gesetz verkündet, Genehmigung offen, Ausschreibung trotzdem angekündigt.</strong> Das EEG 2027 wurde laut netz-trends am 23. Dezember verkündet. Die Bundesnetzagentur hat laut Bundesverband Erneuerbare Energie (28.12.) die Ausschreibung für Wind an Land und Gebäude-Solaranlagen zum 1. Februar 2027 bekannt gemacht, obwohl die EU-Genehmigung noch aussteht. Für neue Kleinanlagen gilt weiter: keine Vergütungszahlung ohne Genehmigung.
+          <div class="source-line"><a href="https://www.netz-trends.de/solarfoerderung-eeg-eu-freigabe-2027/" target="_blank" rel="noopener">→ netz-trends (29.12.)</a> · <a href="https://www.presseportal.de/pm/51135/6417455" target="_blank" rel="noopener">→ BEE-Mitteilung</a></div>
+        </div>
+        <div class="kn-item">
+          <strong>Gasspeicher bei 45,4 Prozent.</strong> Laut netz-trends (28.12.) waren die deutschen Speicher am 26. Dezember zu 45,4 Prozent gefüllt, ein Jahr zuvor zu 59,1 Prozent. Die Bundesnetzagentur erwartet einen vergleichsweise niedrigen Stand zum Winterende. Mitte Dezember bewertete sie die Versorgung laut Cash als gesichert. Für den Service: auf Sorgenfragen sachlich mit dem Stand der Behörde antworten.
+          <div class="source-line"><a href="https://www.netz-trends.de/gasspeicher-fuellstand-erholung-dezember-2026/" target="_blank" rel="noopener">→ netz-trends zu den Speichern</a> · <a href="https://www.cash-online.de/a/erdgaspreis-unter-70-euro-speicherstaende-so-niedrig-wie-nie-im-dezember-733487/" target="_blank" rel="noopener">→ Cash (15.12.)</a></div>
+        </div>
+        <div class="kn-item">
+          <strong>Kraftwerksausschreibung: zweite Gebotsfrist abgelaufen.</strong> Bis 29. Dezember konnten Gebote für 3.840 Megawatt gesicherte Leistung abgegeben werden, also Kraftwerke, die bei Bedarf verlässlich liefern. In der ersten Runde gab es laut netz-trends 11 Zuschläge über rund 5.160 Megawatt. Wer die Kosten am Ende trägt, ist noch nicht geregelt; ein Gesetz wird 2027 erwartet.
+          <div class="source-line"><a href="https://www.netz-trends.de/kraftwerksausschreibung-stromvkg-dezember-2026/" target="_blank" rel="noopener">→ netz-trends zur Ausschreibung (24.12.)</a></div>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- KI -->
+  <section class="rubric">
+    <div class="rubric-head rubric-ki">
+      <span class="icon">🤖</span>
+      <h2>KI</h2>
+    </div>
+
+    <article class="story">
+      <h3>Claude Desktop erhob versteckt Gerätedaten; Anthropic entfernt das Modul</h3>
+      <p><strong>Kernaussage:</strong> Anthropic hat eingeräumt, in seiner Desktop-App ein nicht angekündigtes Modul zur Betrugsprävention getestet zu haben, und entfernt es. Transparenzhinweis: Dieses Briefing wird mit Claude, also einem Anthropic-Produkt, erstellt.</p>
+      <p><strong>Was passiert ist:</strong> Laut The Hacker News (29.12.) lief der Test vom 15. bis 27. Dezember bei weniger als 10 Prozent der Free-, Pro-, Max- und Ultra-Konten; Team- und Enterprise-Konten waren nach Anthropic-Angaben nicht betroffen. Erfasst wurden unter anderem Geräte- und Hardwaredaten, Sicherheitseinstellungen, Hinweise auf VPN oder Fernverwaltung und bestimmte Programme. Chats und Dokumente seien nicht gelesen worden, die Daten würden gelöscht. Ein Entwickler hatte das Modul am 27. Dezember öffentlich gemacht. Anthropic begründet den Test mit massenhaft angelegten, weiterverkauften Konten und räumt ein, der Code sei umfassender gewesen als nötig. Ähnlicher Code in den Mobil-Apps soll deaktiviert und entfernt werden.</p>
+      <p><strong>Warum das wichtig ist:</strong> Nutzer kritisieren fehlende Transparenz und sehen mögliche Verstöße gegen europäisches Datenschutzrecht; eine behördliche Bewertung habe ich nicht gefunden. Unabhängig vom Anbieter zeigt der Fall, dass auch Desktop-Programme für KI mehr erheben können, als die Nutzung erwarten lässt.</p>
+      <p><strong>Was das konkret für die Praxis bedeutet:</strong> Prüfen Sie, ob Sie oder Kunden private Tarife auf Arbeitsrechnern nutzen, und aktualisieren Sie die App (laut Bericht mindestens Version 20.3155.2 im stabilen Kanal). In Kundengesprächen gehört die Frage dazu, welche KI-Apps die IT freigegeben hat und unter welchem Vertragstyp.</p>
+      <div class="source-line">
+        Quelle: The Hacker News (29.12.2026)<br>
+        <a href="https://thehackernews.com/2026/12/anthropic-removes-hidden-claude-desktop.html" target="_blank" rel="noopener">→ The Hacker News zum Claude-Desktop-Modul</a>
+      </div>
+
+      <div class="kurz-notiert">
+        <div class="kn-label">📌 Kurz notiert</div>
+        <div class="kn-item">
+          <strong>Google: Code von zwei Gemini-Modellen gestohlen.</strong> Ein Angreifer kopierte am 24. und 25. Dezember Code von Versionen von Gemini 4 Hydrogen und Carbon aus einer Testumgebung; Ursache war eine Schwachstelle rund um Zugangsdaten eines Mitarbeiters. Laut Google gibt es keine Hinweise auf Zugriff auf Kunden- oder Trainingsdaten. Ob Modellgewichte (die gelernten Parameter) betroffen sind, bleibt offen.
+          <div class="source-line"><a href="https://thehackernews.com/2026/12/google-confirms-hackers-stole-gemini-4.html" target="_blank" rel="noopener">→ The Hacker News zu Google</a> · <a href="https://the-decoder.com/hacker-steals-code-from-two-of-googles-gemini-ai-models/" target="_blank" rel="noopener">→ The Decoder</a></div>
+        </div>
+        <div class="kn-item">
+          <strong>Forscher werfen Anbietern schwächere Sicherheitsprüfungen vor.</strong> Sieben aktuelle und frühere Forscher von OpenAI, Anthropic und Meta haben unter Eid in einem Verfahren von vier US-Bundesstaaten ausgesagt, Standards seien für schnellere Produktstarts gesenkt worden. Anthropic und OpenAI widersprechen; Reuters konnte die Vorwürfe laut The Next Web nicht unabhängig prüfen. Es sind Aussagen in einem laufenden Verfahren, kein Urteil.
+          <div class="source-line"><a href="https://thenextweb.com/news/openai-anthropic-researchers-safety-declarations" target="_blank" rel="noopener">→ The Next Web zu den Aussagen</a></div>
+        </div>
+        <div class="kn-item">
+          <strong>Offenes Sprachmodell für Voicebots von Ant Group.</strong> LLaDA3.0-Live hört und spricht gleichzeitig und setzt nach einer Unterbrechung laut Beschreibung in 990 Millisekunden wieder ein. Bei Aufgaben mit Werkzeugaufrufen liegt es mit 53 Prozent hinter GPT-Realtime (60 Prozent). Deutsch ist nicht belegt, eine Lizenz nicht genannt; für Kundenprojekte daher vorerst nur beobachten.
+          <div class="source-line"><a href="https://aiweekly.co/alerts/ants-inclusion-ai-open-sources-llada30-live-duplex-speech-llm" target="_blank" rel="noopener">→ AI Weekly zu LLaDA3.0-Live</a></div>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- CUSTOMER SERVICE -->
+  <section class="rubric">
+    <div class="rubric-head rubric-cs">
+      <span class="icon">🎧</span>
+      <h2>Customer Service</h2>
+    </div>
+    <p class="rubric-note">Zur Unternehmenssicht auf KI-Anrufer siehe Thema der Woche; hier die Sicht der Beschäftigten.</p>
+
+    <article class="story">
+      <h3>Südkorea: Callcenter-Beschäftigte berichten über Belastung durch KI-Anrufe</h3>
+      <p><strong>Kernaussage:</strong> In einer Gewerkschaftsumfrage gaben die meisten Befragten, die Anrufe von KI-Assistenten erhalten hatten, mindestens eine negative Folge an.</p>
+      <p><strong>Was passiert ist:</strong> Laut Seoul Economic Daily (23.12., KI-übersetzt) befragte der Gewerkschaftsbund KCTU am 17. und 18. Dezember 708 Callcenter-Beschäftigte. 76,3 Prozent (540) hatten in den zwei Wochen davor mindestens einen Anruf eines KI-Assistenten. Von diesen 540 nannten 88,9 Prozent mindestens eine negative Folge; bezogen auf alle 708 sind das rund 68 Prozent. Genannt wurden unter anderem mehr emotionale Belastung (49,6 Prozent) und die Sorge, dass Stimme und Inhalte KI trainieren (41,2 Prozent). 79,2 Prozent wünschen ein Recht, solche Gespräche abzulehnen oder zu beenden.</p>
+      <p><strong>Warum das wichtig ist:</strong> Die Umfrage stammt von einer Interessenvertretung, Auswahlverfahren und Gewichtung sind nicht angegeben; sie ist nicht repräsentativ belegt und nicht auf Deutschland übertragbar. Sie misst außerdem, wie viele Beschäftigte schon einmal betroffen waren, nicht den Anteil der Anrufe. Sie widerspricht der Cresta-Schätzung von unter 1 Prozent daher nicht zwingend. Sichtbar wird eine Frage, die bisher selten mitgeplant wird: Was dürfen Mitarbeitende tun, wenn eine Maschine anruft?</p>
+      <p><strong>Relevanz für Beratungsgespräche:</strong> Beziehen Sie Teamleitungen und gegebenenfalls Betriebsrat früh ein. Sinnvoll sind eine klare Erlaubnis zum Beenden oder Umleiten, keine Nachteile in der Qualitätsbewertung für begründete Abbrüche und eine einfache Meldemöglichkeit für Verdachtsfälle (mein Vorschlag).</p>
+      <div class="source-line">
+        Quelle: Seoul Economic Daily (23.12.2026)<br>
+        <a href="https://en.sedaily.com/society/2026/12/23/ai-assistants-call-call-centers-and-9-in-10-agents-report" target="_blank" rel="noopener">→ Seoul Economic Daily zur KCTU-Umfrage</a>
+      </div>
+
+      <div class="kurz-notiert">
+        <div class="kn-label">📌 Kurz notiert</div>
+        <div class="kn-item">
+          <strong>Preiserhöhung als Wechselimpuls.</strong> Laut der Ankündigung zum „Vertriebskompass Stadtwerke 2027“ von Kreutzer Consulting und Nordlight Research (15.12.) löste bei 64 Prozent der befragten Wechsler eine Preiserhöhung den ersten Wechselgedanken aus. Stichprobe und Methodik stehen nicht in der Mitteilung, die Studie ist kostenpflichtig. Passend zum Januar: Rückgewinnung und Erklärung der Preise zusammen planen.
+          <div class="source-line"><a href="https://www.klamm.de/news/neue-studie-vertriebskompass-stadtwerke-2027-4N1324927.html" target="_blank" rel="noopener">→ Pressemitteilung zur Studie</a></div>
+        </div>
+        <div class="kn-item">
+          <strong>Damovo hat einen neuen Eigentümer.</strong> Die Londoner Investmentgesellschaft Sullivan Street Partners hat den deutschen IT- und Kommunikationsdienstleister, der auch Contact-Center-Lösungen anbietet, gemeinsam mit dem Management übernommen (Bekanntgabe 21.12.). Ein Kaufpreis wurde nicht genannt. Relevant, falls Kunden Damovo als Integrator einsetzen.
+          <div class="source-line"><a href="https://www.callcenterprofi.de/branchennews/detailseite/sullivan-street-partners-uebernimmt-damovo-20269160/" target="_blank" rel="noopener">→ CallCenterProfi zu Damovo</a></div>
+        </div>
+        <div class="kn-item">
+          <strong>Wiener Dienstleister ECCOTEL insolvent.</strong> Das Handelsgericht Wien eröffnete am 21. Dezember das Konkursverfahren auf Eigenantrag; betroffen sind sechs Beschäftigte und 13 Gläubiger. Ein kleiner Fall, der laut CallCenterProfi das Risiko der Abhängigkeit von einzelnen Großaufträgen zeigt. Für Auslagerungsprojekte: Ausfallplan und Auftraggeber-Mix des Partners prüfen.
+          <div class="source-line"><a href="https://www.callcenterprofi.de/branchennews/detailseite/wiener-call-center-dienstleister-eccotel-insolvent-20269159/" target="_blank" rel="noopener">→ CallCenterProfi zu ECCOTEL</a></div>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- LINKEDIN -->
+  <div class="linkedin">
+    <h2>💡 LinkedIn-Thema dieser Woche</h2>
+    <p><strong>Empfehlung:</strong> Wenn die KI des Kunden im Servicecenter anruft.</p>
+    <p>Das Thema verbindet KI-Automatisierung mit Mensch-KI-Zusammenarbeit, ist aktuell und führt zu konkreten Fragen nach Identifizierung, Vollmacht und Teamregeln. Wichtig: Die Belege stammen aus den USA und Südkorea, teils von Anbietern oder Interessenvertretungen. Formulieren Sie es als Vorbereitung, nicht als schon eingetretene Welle in Deutschland.</p>
+    <blockquote>„Viele Unternehmen planen, was ihr Bot darf. Jetzt brauchen wir auch Regeln dafür, was der Bot des Kunden bei uns darf.“</blockquote>
+    <p class="prompt-q">Soll ich einen ausformulierten Entwurf erstellen?</p>
+  </div>
+
+  <footer>
+    <div class="next-issue">Nächste Ausgabe: 4. Januar 2027</div>
+    Quellen dieser Ausgabe: TechSpot · Entrepreneur · AI Weekly · netz-trends · Einbecker Morgenpost · VKU · Bundesverband Erneuerbare Energie (presseportal) · Cash · The Hacker News · The Decoder · The Next Web · Seoul Economic Daily · Pressemitteilung Kreutzer Consulting/Nordlight (klamm.de) · CallCenterProfi<br><br>
+    Automatisch erstellt für Julia · Zuletzt aktualisiert: Mittwoch, 30. Dezember 2026
+  </footer>
+
+</div>
+</body>
+</html>
