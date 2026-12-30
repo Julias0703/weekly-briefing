@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Weekly Briefing · Energie · KI · Customer Service</title>
+<meta name="description" content="Persönlicher Wissens-Digest zu Energiewirtschaft, KI und Customer Service">
+<style>
+  :root{
+    --bg:#F7F8FA;
+    --surface:#FFFFFF;
+    --ink:#1E2328;
+    --muted:#5B6470;
+    --line:#E3E6EA;
+
+    --energie:#A8611D;
+    --energie-tint:#FBF1E7;
+    --ki:#43478F;
+    --ki-tint:#EEEFF8;
+    --cs:#1B7A68;
+    --cs-tint:#EAF6F3;
+  }
+
+  *{ box-sizing:border-box; }
+
+  html{ scroll-behavior:smooth; }
+
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size:16px;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  h1, h2, h3{
+    font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+    font-weight:600;
+    line-height:1.25;
+    margin:0;
+    color:var(--ink);
+  }
+
+  a{ color:inherit; }
+
+  .signature-bar{
+    height:6px;
+    display:flex;
+  }
+  .signature-bar span{ flex:1; }
+  .signature-bar .s-energie{ background:var(--energie); }
+  .signature-bar .s-ki{ background:var(--ki); }
+  .signature-bar .s-cs{ background:var(--cs); }
+
+  .wrap{
+    max-width:700px;
+    margin:0 auto;
+    padding:48px 24px 80px;
+  }
+
+  header.masthead{
+    text-align:center;
+    margin-bottom:44px;
+    animation:fadeIn .6s ease-out;
+  }
+
+  .eyebrow{
+    text-transform:uppercase;
+    letter-spacing:.12em;
+    font-size:12px;
+    font-weight:600;
+    color:var(--muted);
+  }
+
+  h1.title{
+    font-size:40px;
+    margin:10px 0 12px;
+  }
+
+  .legend{
+    font-size:15px;
+    color:var(--muted);
+    margin-bottom:14px;
+  }
+  .legend .dot{
+    display:inline-block;
+    width:8px; height:8px;
+    border-radius:50%;
+    margin:0 6px 0 16px;
+    position:relative;
+    top:-1px;
+  }
+  .legend .dot:first-child{ margin-left:0; }
+  .dot.d-energie{ background:var(--energie); }
+  .dot.d-ki{ background:var(--ki); }
+  .dot.d-cs{ background:var(--cs); }
+
+  .meta{
+    font-size:13px;
+    color:var(--muted);
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+    padding:10px 0;
+    display:inline-block;
+  }
+
+  .intro{
+    font-size:17px;
+    color:var(--ink);
+    margin:32px 0 48px;
+  }
+
+  section.rubric{
+    margin-bottom:56px;
+  }
+
+  .rubric-head{
+    display:flex;
+    align-items:baseline;
+    gap:10px;
+    margin-bottom:20px;
+    padding-bottom:10px;
+    border-bottom:2px solid currentColor;
+  }
+  .rubric-head h2{
+    font-size:22px;
+  }
+  .rubric-head .icon{ font-size:20px; }
+
+  .rubric-energie{ color:var(--energie); }
+  .rubric-ki{ color:var(--ki); }
+  .rubric-cs{ color:var(--cs); }
+
+  .rubric-note{
+    font-size:14px;
+    color:var(--muted);
+    font-style:italic;
+    margin:-8px 0 20px;
+  }
+
+  article.story{
+    margin-bottom:28px;
+  }
+
+  article.story h3{
+    font-size:19px;
+    margin-bottom:14px;
+    color:var(--ink);
+  }
+
+  article.story p{
+    margin:0 0 12px;
+  }
+
+  article.story p strong{
+    color:var(--ink);
+  }
+
+  .source-line{
+    font-size:13px;
+    color:var(--muted);
+    margin-top:14px;
+  }
+  .source-line a{
+    color:var(--ink);
+    text-decoration:none;
+    border-bottom:1px solid var(--line);
+  }
+  .source-line a:hover{
+    border-bottom-color:currentColor;
+  }
+
+  /* Thema der Woche */
+  .thema-woche{
+    background:var(--surface);
+    border-radius:6px;
+    padding:32px 32px 28px;
+    margin-bottom:56px;
+    box-shadow:0 1px 3px rgba(30,35,40,.06);
+    border-left:5px solid transparent;
+    border-image:linear-gradient(180deg, var(--energie), var(--ki), var(--cs)) 1 / 1 / 0 stretch;
+    animation:fadeIn .8s ease-out;
+  }
+  .thema-woche .eyebrow{ color:var(--ink); font-size:12.5px; }
+  .thema-woche h2{ font-size:24px; margin:8px 0 18px; }
+
+  /* Begriff-Box */
+  .begriff{
+    border-left:4px solid var(--muted);
+    border-radius:4px;
+    padding:14px 18px;
+    margin:18px 0 22px;
+    font-size:14.5px;
+  }
+  .begriff strong{ display:block; margin-bottom:4px; font-size:13.5px; }
+  .rubric-energie ~ .begriff, .begriff.b-energie{ background:var(--energie-tint); border-color:var(--energie); }
+  .begriff.b-ki{ background:var(--ki-tint); border-color:var(--ki); }
+  .begriff.b-cs{ background:var(--cs-tint); border-color:var(--cs); }
+
+  /* Kurz notiert */
+  .kurz-notiert{
+    margin-top:28px;
+    padding-top:20px;
+    border-top:1px dashed var(--line);
+  }
+  .kurz-notiert .kn-label{
+    font-size:12px;
+    font-weight:700;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--muted);
+    margin-bottom:14px;
+  }
+  .kn-item{
+    margin-bottom:16px;
+    font-size:15px;
+  }
+  .kn-item strong{ color:var(--ink); }
+  .kn-item .source-line{ margin-top:4px; }
+
+  /* LinkedIn */
+  .linkedin{
+    background:var(--surface);
+    border-radius:6px;
+    padding:28px 32px;
+    margin-bottom:48px;
+    border:1px solid var(--line);
+  }
+  .linkedin h2{ font-size:20px; margin-bottom:14px; }
+  .linkedin blockquote{
+    margin:16px 0;
+    padding-left:18px;
+    border-left:3px solid var(--muted);
+    font-style:italic;
+    color:var(--ink);
+  }
+  .linkedin .prompt-q{
+    margin-top:16px;
+    font-size:15px;
+    color:var(--muted);
+  }
+
+  footer{
+    border-top:1px solid var(--line);
+    padding-top:24px;
+    font-size:12.5px;
+    color:var(--muted);
+    line-height:1.8;
+  }
+  footer .next-issue{
+    color:var(--ink);
+    font-weight:600;
+    margin-bottom:8px;
+  }
+
+  @keyframes fadeIn{
+    from{ opacity:0; transform:translateY(6px); }
+    to{ opacity:1; transform:translateY(0); }
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{ animation:none !important; transition:none !important; }
+  }
+
+  @media (max-width:520px){
+    h1.title{ font-size:32px; }
+    .wrap{ padding:32px 18px 64px; }
+    .legend .dot{ margin:0 4px 0 10px; }
+    .thema-woche, .linkedin{ padding:24px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="signature-bar">
+  <span class="s-energie"></span><span class="s-ki"></span><span class="s-cs"></span>
+</div>
+
+<div class="wrap">
+
+  <header class="masthead">
+    <div class="eyebrow">📬 Persönlicher Wissens-Digest</div>
+    <h1 class="title">Weekly Briefing</h1>
+    <div class="legend">
+      <span class="dot d-energie"></span>Energie
+      <span class="dot d-ki"></span>KI
+      <span class="dot d-cs"></span>Customer Service
+    </div>
+    <div class="meta">KW 53 · Montag, 28. Dezember 2026 · ca. 9 Min. Lesezeit</div>
+  </header>
+
+  <p class="intro">
+    Guten Morgen und willkommen zur letzten Ausgabe des Jahres. Zum Jahresende treffen zwei Zeithorizonte aufeinander: Die Bundesnetzagentur hat am 23. Dezember festgelegt, wie Stromnetzentgelte ab 2029 aussehen. Schon am Freitag ändern sich Förderung und Stromsteuer, während für die neue Solarvergütung die EU-Genehmigung nach meinem Recherchestand noch fehlt. In der KI-Welt kamen neue Modelle von Anthropic und OpenAI. Im Kundenservice zeigt eine Zahl zum Nachwuchs, dass auch die menschliche Seite Planung braucht. Für Ihre Januar-Gespräche heißt das: Erklärfähigkeit im Service wird sofort gebraucht.
+  </p>
+
+  <!-- THEMA DER WOCHE -->
+  <div class="thema-woche">
+    <div class="eyebrow">🔥 Thema der Woche</div>
+    <h2>Neue Netzentgelte ab 2029: höherer Grundpreis für Haushalte mit Solaranlage</h2>
+
+    <p><strong>Kernaussage:</strong> Die Bundesnetzagentur hat am 23. Dezember die neue Netzentgeltsystematik Strom („AgNes“) festgelegt. Sie gilt ab 1. Januar 2029 und verändert, wer wie viel zu den Netzkosten beiträgt, unter anderem Haushalte mit eigener Erzeugung.</p>
+
+    <p><strong>Was passiert ist:</strong> Laut Bundesnetzagentur zahlen die rund 40 Millionen Haushaltskunden in der Niederspannung weiterhin einen Grundpreis und einen Arbeitspreis; die Netzbetreiber erhalten Leitplanken für das Verhältnis beider Teile. Prosumer zahlen ab 2029 einen höheren Grundpreis, die Mehrkosten sollen regional verschieden und voraussichtlich unter 100 Euro pro Jahr liegen. Steckersolargeräte sind ausgenommen, Heimspeicher zahlen weiterhin kein gesondertes Netzentgelt. Kunden mit mehr als 100.000 kWh Jahresverbrauch erhalten statt des Leistungspreises einen Kapazitätspreis. Erzeugungsanlagen zahlen künftig einen Kapazitätspreis von anfangs voraussichtlich 4 bis 7 Euro je kW und Jahr; für Anlagen mit bereits erheblichen Investitionen gilt ein Vertrauensschutz von 20 Jahren ab Inbetriebnahme. Für neue Speicher endet der Bestandsschutz-Stichtag (endgültige Investitionsentscheidung) am 31. Dezember 2026. Die Netzentgelte decken 2027 ein Kostenvolumen von etwa 39 Milliarden Euro ab und machen rund 30 Prozent der Stromkosten eines Haushalts aus.</p>
+
+    <p><strong>Warum das wichtig ist:</strong> Die Verteilung der Netzkosten wird neu geregelt, und Netzbetreiber wie Lieferanten müssen IT-Systeme und Abrechnung anpassen. Der Stadtwerkeverband VKU begrüßt, dass sich Prosumer stärker beteiligen, kritisiert aber die Grundausrichtung weiterhin, etwa fehlende Sonderentgelte für Power-to-Heat. Offen ist laut VKU auch, wie Netzbetreiber Prosumer zuverlässig erkennen und welche Daten sie an Lieferanten weitergeben. Der BDEW hatte im Juni zum damaligen Entwurf einen pauschalen Grundpreis für Kunden mit intelligentem Messsystem abgelehnt; eine Reaktion auf die Endfassung habe ich nicht ausgewertet.</p>
+
+    <p><strong>Was das für die Praxis bedeutet:</strong> Rückfragen von Solar-Haushalten sind wahrscheinlich, sobald die Festlegung öffentlich diskutiert wird (meine Annahme). In Gesprächen mit EVU lohnen drei Prüffragen: Sind Prosumer im Kundensystem sauber gekennzeichnet? Gibt es eine verständliche Antwort auf „Was kostet mich das ab 2029?“, ohne Beträge zu nennen, die der Netzbetreiber noch nicht festgelegt hat? Und wer plant die IT-Umstellung zwischen Netz und Vertrieb? Die Umsetzungsphase mit Arbeitsgruppen beginnt laut Behörde im Januar 2027.</p>
+
+    <p><strong>Noch offen:</strong> Dynamische, also zeitlich variable Netzentgelte will die Behörde erst vertieft untersuchen; eine Einführung soll frühestens 2030 beginnen, zunächst für Speicher auf den höchsten Spannungsebenen. In Gesprächen sollten variable Netzentgelte für Haushalte aus AgNes daher nicht angekündigt werden. Über künftige Sonderentgelte für Großverbraucher will die Behörde 2027 entscheiden; für die Industrie wird das bisherige Bandlast-Sonderentgelt für Bestandskunden bis Ende 2031 verlängert. 2027 sind außerdem ergänzende Regeln zu Baukostenzuschüssen für Einspeiser und zu flexiblen Netzanschlussverträgen geplant.</p>
+
+    <div class="source-line">
+      Quellen: Bundesnetzagentur (23.12.2026) · VKU via verbaende.com (23.12.2026) · ZfK (05.06.2026, zum Entwurf)<br>
+      <a href="https://bundesnetzagentur.de/SharedDocs/Pressemitteilungen/DE/2026/20261223_Agnes.html" target="_blank" rel="noopener">→ Bundesnetzagentur zur AgNes-Festlegung</a> ·
+      <a href="https://www.verbaende.com/news/pressemitteilung/stromnetzentgelten-kritik-bleibt-jetzt-muss-die-reform-praxistauglich-umgesetzt-werden-176222/" target="_blank" rel="noopener">→ VKU-Stellungnahme</a> ·
+      <a href="https://www.zfk.de/politik/deutschland/netzentgelte-reform-2029-grundpreispflicht-prosumer-bundesnetzagentur" target="_blank" rel="noopener">→ ZfK zu den Verbandspositionen</a>
+    </div>
+  </div>
+
+  <!-- ENERGIE -->
+  <section class="rubric">
+    <div class="rubric-head rubric-energie">
+      <span class="icon">⚡</span>
+      <h2>Energiewirtschaft</h2>
+    </div>
+    <p class="rubric-note">Zu den Netzentgelten ab 2029 siehe Thema der Woche; hier der Jahreswechsel.</p>
+
+    <article class="story">
+      <h3>EEG 2027 startet am Freitag, die Vergütung für neue Anlagen vorerst nicht</h3>
+      <p><strong>Kernaussage:</strong> Ab 1. Januar gilt das neue Förderrecht, doch ohne Genehmigung der EU-Kommission dürfen Netzbetreiber für neue Anlagen keine Einspeisevergütung auszahlen.</p>
+      <p><strong>Was passiert ist:</strong> Die Genehmigung für das bisherige EEG endet am 31. Dezember. Laut aktiencheck war bis zum Abend des 23. Dezember keine neue Genehmigung gemeldet, ein Termin ist nicht bekannt; auch ich habe keine neuere Meldung gefunden. Laut Verbraucherzentrale (Stand 21.12.) erhalten neue Anlagen bis 20 kWp künftig 20 Jahre lang eine Vergütung: 7,0 ct/kWh bei Inbetriebnahme 2027 und 2028, 6,5 ct 2029, 6,0 ct 2030; 2027 wird ein Vermarktungsabzug von 0,601 ct fällig, mit intelligentem Messsystem die Hälfte. Bis Messsystem und Steuerbox eingebaut und getestet sind, darf höchstens 50 Prozent der Modulleistung eingespeist werden (ausgenommen Anlagen bis 2 kWp). Bestandsanlagen behalten ihre bisherigen Regeln. Eine rückwirkende Genehmigung ist möglich, aber nicht garantiert.</p>
+      <p><strong>Warum das wichtig ist:</strong> Kundinnen und Kunden, deren Anlage erst im Januar ans Netz geht, erhalten zunächst kein Geld für eingespeisten Strom. Laut Solarenergie-Förderverein (SFV) lag die Dauer solcher Verfahren in der Vergangenheit zwischen einem Monat und einem Jahr.</p>
+      <p><strong>Relevanz für Beratungsgespräche:</strong> Netzbetreiber und Vertrieb brauchen jetzt eine abgestimmte Auskunft: Stichtag Inbetriebnahme, was gezahlt wird, was offen ist. Empfehlenswert ist, keine Nachzahlung zuzusagen und Fälle mit Inbetriebnahme rund um den Jahreswechsel gesondert zu erfassen. Prüfen Sie mit dem Kunden auch, ob Website, Netzportal, Textbausteine und Voicebot-Wissen denselben Stand zeigen. Widersprüchliche Auskünfte erzeugen sonst Rückfragen (meine Einschätzung).</p>
+      <div class="source-line">
+        Quellen: aktiencheck (23.12.2026) · Verbraucherzentrale (Stand 21.12.2026) · SFV (25.11.2026)<br>
+        <a href="https://aktiencheck.de/artikel/eeg-2027-acht-tage-bis-zum-auslaufen-der-eu-genehmigung-droht-solar-und" target="_blank" rel="noopener">→ Stand der EU-Genehmigung</a> ·
+        <a href="https://www.verbraucherzentrale.de/wissen/energie/erneuerbare-energien/eeg-2027-was-ab-januar-fuer-photovoltaikanlagen-gilt-75401" target="_blank" rel="noopener">→ Verbraucherzentrale zum EEG 2027</a> ·
+        <a href="https://www.sfv.de/beihilferecht-eeg2027" target="_blank" rel="noopener">→ SFV zum Beihilferecht</a>
+      </div>
+
+      <div class="begriff b-energie">
+        <strong>💡 Begriff: Prosumer und Grundpreis</strong>
+        Prosumer sind Haushalte, die Strom nicht nur verbrauchen, sondern auch selbst erzeugen, meist mit einer Solaranlage. Der Grundpreis ist der feste Betrag pro Jahr, unabhängig vom Verbrauch; der Arbeitspreis wird je Kilowattstunde berechnet. Wer viel Strom selbst erzeugt, bezieht weniger aus dem Netz und zahlt über den Arbeitspreis weniger Netzkosten, nutzt das Netz aber weiterhin. Deshalb setzt die neue Regel beim Grundpreis an.
+      </div>
+
+      <div class="kurz-notiert">
+        <div class="kn-label">📌 Kurz notiert</div>
+        <div class="kn-item">
+          <strong>Stromsteuersenkung ist durch.</strong> Der Bundesrat hat sie am 18. Dezember passieren lassen: 2027 sinkt die Steuer von 2,05 auf 0,1 ct/kWh; Ausfertigung und Verkündung standen laut netz-trends noch aus. Gleichzeitig steigen drei Umlagen; im Beispiel mit 3.000 kWh bleiben von rund 70 Euro Entlastung etwa 46 Euro, bei voller Weitergabe. Für den Service: Die Senkung bedeutet nicht automatisch einen niedrigeren Abschlag im Januar.
+          <div class="source-line"><a href="https://www.netz-trends.de/stromsteuer-bundesrat-senkung-2027/" target="_blank" rel="noopener">→ netz-trends zur Stromsteuer</a></div>
+        </div>
+        <div class="kn-item">
+          <strong>Preisanpassungen zum Jahreswechsel.</strong> Laut Verivox-Auswertung (via dpa, Stand 21.11.) haben 361 Grundversorger Gaspreiserhöhungen von im Schnitt rund 14 Prozent und 329 Grundversorger Stromerhöhungen von im Schnitt 8 Prozent angekündigt. Ein jüngeres Beispiel: Die Stadtwerke Bayreuth erhöhen laut ZfK (15.12.) zum 1. Februar Strom um 1,96 und Gas um 2,62 ct/kWh brutto.
+          <div class="source-line"><a href="https://www.berliner-zeitung.de/article/gaspreise-2027-steigen-um-14-prozent-370-euro-mehrkosten-fuer-haushalte-10621400" target="_blank" rel="noopener">→ Berliner Zeitung zu Verivox</a> · <a href="https://www.zfk.de/unternehmen/nachrichten/energiepreis-ticker" target="_blank" rel="noopener">→ ZfK-Preisticker</a></div>
+        </div>
+        <div class="kn-item">
+          <strong>KWK-Gesetz: Kabinettsbeschluss liegt vor.</strong> Die Förderung soll laut Wirtschaftsministerium (16.12.) für Inbetriebnahmen bis 2033 verlängert werden, Bundestag und Bundesrat müssen noch beraten. Laut VKU (03.11.) gilt die bisherige Förderung nur für Investitionsentscheidungen bis Ende 2026, ein Förderstopp sei kaum zu vermeiden. Relevant für Stadtwerke mit Wärmeprojekten.
+          <div class="source-line"><a href="https://www.bundeswirtschaftsministerium.de/Redaktion/DE/Pressemitteilungen/2026/12/20261216-kwkg-novelle.html" target="_blank" rel="noopener">→ BMWE zur KWKG-Novelle</a> · <a href="https://www.vku.de/presse/pressemitteilungen/kraftwerksausschreibung-vku-kritisiert-marktkonzentration-und-fordert-tempo-bei-kwkg-novelle/" target="_blank" rel="noopener">→ VKU zum Übergang</a></div>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- KI -->
+  <section class="rubric">
+    <div class="rubric-head rubric-ki">
+      <span class="icon">🤖</span>
+      <h2>KI</h2>
+    </div>
+
+    <article class="story">
+      <h3>Anthropic veröffentlicht Claude Opus 5.6 und Sonnet 5.6 zu unveränderten Preisen</h3>
+      <p><strong>Kernaussage:</strong> Zwei neue Modelle ersetzen rund drei Monate nach den 5.5-Versionen ihre Vorgänger, bei gleichem Preis. Transparenzhinweis: Dieses Briefing wird mit Claude, also einem Anthropic-Modell, erstellt.</p>
+      <p><strong>Was passiert ist:</strong> Laut Anthropic (21.12.) kosten die Modelle über die Programmierschnittstelle je Million Token 4 bzw. 20 US-Dollar (Opus, Eingabe/Ausgabe) und 2 bzw. 10 US-Dollar (Sonnet). Sie sind unter anderem über AWS, Google Cloud und Microsoft Foundry verfügbar; Sonnet 5.6 ist Standard in der Gratisversion. Das „Nachdenken“ vor der Antwort lässt sich bei beiden nicht abschalten. Bei Selbstbedienungs-Zugängen zur Schnittstelle werden Daten 30 Tage gespeichert. Anthropic gibt bessere Werte in Programmier-Benchmarks und bei der Bildauswertung an und hat zusätzliche Schutzfilter eingeführt. Zusätzliche Schutzfilter leiten blockierte Anfragen in der Regel an ein älteres Modell weiter. Opus gibt es außerdem in einem schnelleren, doppelt so teuren Modus. Alle Leistungsangaben stammen vom Hersteller.</p>
+      <p><strong>Warum das wichtig ist:</strong> Der Abstand zwischen Modellgenerationen ist kurz. Wer KI-Lösungen fest auf eine Version baut, muss Wechsel und Tests einplanen. Nach TechCrunch zielen die Modelle auf Geschäftsaufgaben wie Programmieren und juristische Arbeit.</p>
+      <p><strong>Was das konkret für die Praxis bedeutet:</strong> Sonnet ist für volumenstarke Aufgaben gedacht, etwa Klassifikation oder Antwortentwürfe. Ob das dauerhafte Nachdenken Antwortzeit und Kosten in Ihren Anwendungsfällen verändert, ist aus der Ankündigung nicht ableitbar (mein Hinweis: vor einem Umstieg messen). Speicherfristen und Region gehören in jede Datenschutzprüfung.</p>
+      <div class="source-line">
+        Quellen: Anthropic (21.12.2026) · TechCrunch (21.12.2026)<br>
+        <a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6" target="_blank" rel="noopener">→ Anthropic-Ankündigung</a> ·
+        <a href="https://techcrunch.com/2026/12/21/anthropic-releases-new-sonnet-and-opus-models-with-enhanced-3d-skills/" target="_blank" rel="noopener">→ TechCrunch zu den 5.6-Modellen</a>
+      </div>
+
+      <div class="kurz-notiert">
+        <div class="kn-label">📌 Kurz notiert</div>
+        <div class="kn-item">
+          <strong>OpenAI: Sprachmodell GPT-Live-1.2.</strong> Das am 18. Dezember vorgestellte Modell kann gleichzeitig hören, sprechen und sehen und ist auch für Entwickler verfügbar; ein neuer Parameter steuert, wie schnell es antwortet. Die neuen Stimmen decken laut Seite kein Deutsch ab, Preise nennt sie nicht. Nach den Google-Sprachmodellen der Vorwoche ein zweiter Kandidat für Voicebot-Tests.
+          <div class="source-line"><a href="https://openai.com/index/introducing-gpt-live-1-2/" target="_blank" rel="noopener">→ OpenAI zu GPT-Live-1.2</a></div>
+        </div>
+        <div class="kn-item">
+          <strong>OpenAI hält neues Modell GPT-Ada zurück.</strong> Zugang erhalten nur ausgewählte Partner; The Decoder begründet das mit den Risikoeinstufungen. Laut OpenAI erreicht das Modell bei Cybersicherheit die höchste Stufe des eigenen Regelwerks, dieselbe wie GPT-6.3 Astra. Für KRITIS-Betreiber ein Anlass, das Thema KI-gestützte Angriffe in Sicherheitsgesprächen mitzudenken.
+          <div class="source-line"><a href="https://openai.com/index/voyager/" target="_blank" rel="noopener">→ OpenAI Voyager</a> · <a href="https://the-decoder.com/openai-is-restricting-its-new-gpt-ada-research-model-to-select-voyager-partners/" target="_blank" rel="noopener">→ The Decoder zu GPT-Ada</a></div>
+        </div>
+        <div class="kn-item">
+          <strong>Microsoft warnt vor agentengestützten Angriffen.</strong> Laut Microsoft (21.12.) automatisieren KI-Agenten im Angriffswerkzeug ARTEX Teile von Attacken und passen ihr Vorgehen an. Das Unternehmen zählte 12.551 möglicherweise zugehörige Server in 71 Ländern (1.10. bis 21.12.), keine Angriffszahlen. Der Beitrag bewirbt zugleich eigene Sicherheitsprodukte.
+          <div class="source-line"><a href="https://www.microsoft.com/en-us/security/blog/2026/12/21/meeting-the-pace-of-ai-powered-attacks-new-agentic-defenses-against-artex/" target="_blank" rel="noopener">→ Microsoft Security Blog</a></div>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- CUSTOMER SERVICE -->
+  <section class="rubric">
+    <div class="rubric-head rubric-cs">
+      <span class="icon">🎧</span>
+      <h2>Customer Service</h2>
+    </div>
+
+    <article class="story">
+      <h3>Ein Viertel weniger neue Ausbildungsverträge im Dialogmarketing</h3>
+      <p><strong>Kernaussage:</strong> Die Zahl neuer Verträge für Kaufleute für Dialogmarketing ist 2026 deutlich stärker gesunken als der Gesamtmarkt.</p>
+      <p><strong>Was passiert ist:</strong> Laut CallCenterProfi (23.12.) wurden bundesweit 25,2 Prozent weniger neue Verträge geschlossen als im Vorjahr, rund 200 weniger. Über alle dualen Ausbildungen betrug das Minus 3,5 Prozent auf rund 459.500 Verträge, im Bereich Industrie und Handel 6,6 Prozent. Die Zahlen wurden am 9. Dezember im Hauptausschuss des Bundesinstituts für Berufsbildung vorgestellt. Zur Servicefachkraft für Dialogmarketing nennt der Artikel keine Zahlen.</p>
+      <p><strong>Warum das wichtig ist:</strong> Ob KI oder die wirtschaftliche Unsicherheit den Rückgang erklärt, lässt sich laut Artikel aus den Daten nicht ableiten. Unabhängig von der Ursache wächst der Nachwuchs in diesem Beruf langsamer nach. Wenn Bots einfache Anliegen übernehmen und Menschen die schwierigen behalten, stellt sich die Frage, wo diese Erfahrung künftig entsteht (meine Einordnung).</p>
+      <p><strong>Relevanz für Beratungsgespräche:</strong> Gesprächsaufhänger für EVU mit eigenem Servicecenter: Wie sieht die Personalplanung für die nächsten drei Jahre aus, welche Kompetenzen braucht die Übergabe aus dem Bot, und wie werden Mitarbeitende dafür qualifiziert? Passend zum Jahresstart: Wer trägt die Spitze an Rückfragen zu Preisen und Solarvergütung im Januar, und welche Anliegen darf ein Bot dabei abschließend beantworten?</p>
+      <div class="source-line">
+        Quelle: CallCenterProfi (23.12.2026)<br>
+        <a href="https://www.callcenterprofi.de/branchennews/detailseite/dialogmarketing-kaufleute-ein-viertel-weniger-neue-ausbildungsvertraege-20269161/" target="_blank" rel="noopener">→ CallCenterProfi zu den Ausbildungszahlen</a>
+      </div>
+
+      <div class="kurz-notiert">
+        <div class="kn-label">📌 Kurz notiert</div>
+        <div class="kn-item">
+          <strong>Gartner: Kunden schicken künftig eigene KI.</strong> Bis 2028 werden laut Prognose (14.12.) 25 Prozent der Kunden persönliche KI nutzen, um Serviceanliegen anzustoßen, für die ihnen bisher Zeit, Wissen oder Ausdauer fehlten. Eine Prognose, keine Messung. Für EVU ein Hinweis, mit zusätzlichem Anfragevolumen zu rechnen (Annahme).
+          <div class="source-line"><a href="https://www.gartner.com/en/newsroom/press-releases/2026-12-14-gartner-predicts-25-percent-of-customers-will-use-personal-ai-to-initiate-service-issues-by-2028" target="_blank" rel="noopener">→ Gartner-Pressemitteilung</a></div>
+        </div>
+        <div class="kn-item">
+          <strong>Amazon öffnet sich einem KI-Agenten, mit Grenzen.</strong> Der Assistent von Instinct kann laut TechCrunch (21.12., US-Nutzer) das Sortiment durchsuchen, der Kauf läuft aber über Amazons „Alexa for Shopping“. Ein Muster, das sich prüfen lässt: Auskunft für fremde Agenten, verbindliche Vorgänge im eigenen Kanal.
+          <div class="source-line"><a href="https://techcrunch.com/2026/12/21/ai-agent-instinct-now-lets-you-browse-amazon-but-youll-need-to-use-alexa-to-check-out/" target="_blank" rel="noopener">→ TechCrunch zu Instinct und Amazon</a></div>
+        </div>
+        <div class="kn-item">
+          <strong>Spanien: Behörde holt Telefonservice zurück.</strong> Die Steuerbehörde AEAT will ihren seit über 20 Jahren ausgelagerten Informationsdienst wieder selbst übernehmen; mehr als 300 Beschäftigte beim Dienstleister Konecta sind laut CallCenterProfi (28.12.) betroffen. Die Gewerkschaften kündigen rechtliche Schritte und Proteste an; die Begründung der Behörde steht hinter der Paywall. Für Make-or-Buy-Gespräche ein Beispiel, dass Auslagerung auch zurückgedreht wird.
+          <div class="source-line"><a href="https://www.callcenterprofi.de/branchennews/detailseite/spanien-mehr-als-300-arbeitsplaetze-bei-konecta-in-gefahr-20269162/" target="_blank" rel="noopener">→ CallCenterProfi zu Konecta</a></div>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- LINKEDIN -->
+  <div class="linkedin">
+    <h2>💡 LinkedIn-Thema dieser Woche</h2>
+    <p><strong>Empfehlung:</strong> Nachwuchs im Kundenservice als blinder Fleck der KI-Automatisierung.</p>
+    <p>Das Thema verbindet Automatisierung mit Mensch-KI-Zusammenarbeit, hat eine klare, belegte Zahl (25,2 Prozent weniger Ausbildungsverträge) und eignet sich für den Jahresausblick. Wichtig: Die Zahl belegt nicht, dass KI die Ursache ist, und sollte auch nicht so formuliert werden.</p>
+    <blockquote>„2027 reden wir viel darüber, was KI-Agenten übernehmen. Mindestens genauso wichtig: Wer lernt noch, die Fälle zu lösen, die die KI an Menschen übergibt?“</blockquote>
+    <p class="prompt-q">Soll ich einen ausformulierten Entwurf erstellen?</p>
+  </div>
+
+  <footer>
+    <div class="next-issue">Nächste Ausgabe: 4. Januar 2027</div>
+    Quellen dieser Ausgabe: Bundesnetzagentur · VKU · ZfK · Verbraucherzentrale · aktiencheck · SFV · netz-trends · Berliner Zeitung · Bundeswirtschaftsministerium · Anthropic · TechCrunch · OpenAI · The Decoder · Microsoft · CallCenterProfi · Gartner<br><br>
+    Automatisch erstellt für Julia · Zuletzt aktualisiert: Montag, 28. Dezember 2026
+  </footer>
+
+</div>
+</body>
+</html>
